@@ -53,34 +53,3 @@ export function dueCards(cards: Card[], mode: Mode, now: number) {
     .filter((c) => !c.writing && c.due <= now && (mode !== 'Reading' || canRead(c)))
     .sort((a, b) => a.due - b.due);
 }
-
-function validText(value: unknown) {
-  return typeof value === 'string' && !!value.trim();
-}
-
-export function parseBackup(json: string): Card[] {
-  const backup = JSON.parse(json);
-  if (backup?.version !== 1 || !Array.isArray(backup.cards)) throw new Error('Invalid backup');
-  return backup.cards.map((c: Card) => {
-    if (
-      !validText(c?.japanese) ||
-      !validText(c.meaning) ||
-      (c.writing !== undefined &&
-        (c.due === 0 ||
-          !['Kanji', 'Hiragana', 'Katakana'].includes(c.writing) ||
-          Array.from(c.japanese.trim()).length !== 1)) ||
-      typeof c.reading !== 'string' ||
-      !Number.isSafeInteger(c.due) ||
-      c.due < 0 ||
-      c.due > 8640000000000000 ||
-      !Number.isInteger(c.days) ||
-      c.days < 0 ||
-      c.days > 365 ||
-      (c.example !== undefined &&
-        (!validText(c.example?.japanese) || !validText(c.example.meaning)))
-    ) {
-      throw new Error('Invalid card');
-    }
-    return { ...newCard(c, c.due), days: c.days, ...(c.writing && { writing: c.writing }) };
-  });
-}

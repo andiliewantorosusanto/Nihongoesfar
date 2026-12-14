@@ -313,7 +313,6 @@ export default function Notebook() {
     if (page === 'review')
       return (
         <Review
-          characters={characters}
           onWriting={() =>
             setWriting(characters.some((c) => c.due > 0 && c.due <= deck.now) ? 'Due' : 'Hiragana')
           }

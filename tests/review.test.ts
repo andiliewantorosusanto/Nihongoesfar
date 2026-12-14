@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dueCards, newCard, parseBackup, rate, wordKey } from '../app/lib/practice/review.ts';
+import { dueCards, newCard, rate, wordKey } from '../app/lib/practice/review.ts';
 
 const cold = newCard(
   {
@@ -40,18 +40,8 @@ test('bookmarks match by spelling and reading across sources', () => {
   assert.notEqual(wordKey(cold), wordKey({ ...cold, reading: '' }));
 });
 
-test('backup preserves examples and schedules and rejects malformed batches', () => {
-  const card = rate(cold, 'Easy', 100);
-  const encode = (cards: unknown[]) => JSON.stringify({ version: 1, cards });
-  assert.deepEqual(parseBackup(encode([card])), [card]);
-  for (const bad of [
-    null,
-    { ...card, days: -1 },
-    { ...card, due: 'today' },
-    { ...card, example: {} },
-    { ...card, meaning: ' ' },
-  ]) {
-    assert.throws(() => parseBackup(encode([card, bad])));
-  }
-  assert.throws(() => parseBackup('{}'));
+test('rating a saved word preserves its identity and example', () => {
+  const reviewed = rate(cold, 'Good', 100);
+  assert.equal(wordKey(reviewed), wordKey(cold));
+  assert.deepEqual(reviewed.example, cold.example);
 });

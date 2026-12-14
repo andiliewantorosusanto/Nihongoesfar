@@ -1,11 +1,10 @@
-import { createContext, useContext, useEffect, useState, useRef } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { Bookmark, Plus, Trash2, ArrowRight } from 'lucide-react';
 import {
   canRead,
   dueCards,
   interval,
   newCard,
-  parseBackup,
   rate,
   ratings,
   wordKey,
@@ -63,7 +62,7 @@ export function SaveWord({ word, compact = false }: { word: Word; compact?: bool
         aria-label={label + ' · ' + word.japanese}
         title={label}
         disabled={saved || deck.busy || !deck.ready}
-        onClick={() => deck.save({ add: [newCard(word, Date.now())] })}
+        onClick={() => deck.save({ add: newCard(word, Date.now()) })}
       >
         <Bookmark size={16} fill={saved ? 'currentColor' : 'none'} />
         {!compact && label}
@@ -176,23 +175,7 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
   );
 }
 
-function exportCards(cards: Card[]) {
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(
-    new Blob([JSON.stringify({ version: 1, cards }, null, 2)], { type: 'application/json' }),
-  );
-  link.download = 'nihongo-review.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}
-
-export default function Review({
-  onWriting,
-  characters,
-}: {
-  onWriting: () => void;
-  characters: Card[];
-}) {
+export default function Review({ onWriting }: { onWriting: () => void }) {
   const { cards: all, keys, ready, error, busy, save, now } = useContext(DeckContext)!;
   const cards = all.filter((c) => !c.writing);
   const writing = all.filter((c) => c.writing).sort((a, b) => a.due - b.due);
@@ -202,7 +185,6 @@ export default function Review({
   const [adding, setAdding] = useState(false);
   const [message, setMessage] = useState('');
   const [query, setQuery] = useState('');
-  const file = useRef<HTMLInputElement>(null);
   const due = dueCards(cards, mode, now);
   const next = cards
     .filter((c) => mode !== 'Reading' || canRead(c))
@@ -291,7 +273,7 @@ export default function Review({
             if (!card.japanese || !card.meaning) return setMessage('Enter a word and its meaning.');
             if (keys.has(wordKey(card)))
               return setMessage('This word and reading are already saved.');
-            if (await save({ add: [card] })) {
+            if (await save({ add: card })) {
               setAdding(false);
               setQuery('');
               setMessage('Saved ' + card.japanese + ' to review.');
@@ -398,49 +380,7 @@ export default function Review({
       </div>
       {!matches.length && !!cards.length && <p>No matching words.</p>}
       {renderCards(matches)}
-      <div className="review-backup">
-        <p>
-          Saved only in this browser. Export a backup before clearing site data or switching
-          devices. Import keeps existing cards and schedules.
-        </p>
-        <button className="secondary" disabled={!all.length} onClick={() => exportCards(all)}>
-          Export JSON
-        </button>{' '}
-        <button
-          className="secondary"
-          disabled={!ready || busy}
-          onClick={() => file.current?.click()}
-        >
-          Import JSON
-        </button>
-        <input
-          hidden
-          ref={file}
-          type="file"
-          accept=".json,application/json"
-          onChange={async (e) => {
-            const selected = e.target.files?.[0];
-            e.target.value = '';
-            if (!selected) return;
-            try {
-              const incoming = parseBackup(await selected.text());
-              if (
-                incoming.some(
-                  (c) =>
-                    c.writing &&
-                    !characters.some((x) => x.writing === c.writing && x.japanese === c.japanese),
-                )
-              )
-                throw new Error('Unknown character');
-              const result = await save({ add: incoming });
-              if (result) setMessage('Cards added: ' + (result.length - all.length));
-            } catch {
-              setMessage('Invalid backup. Choose a JSON file exported from Review.');
-            }
-            window.scrollTo(0, 0);
-          }}
-        />
-      </div>
+      <p className="review-storage">Cards and progress save automatically in this browser.</p>
     </div>
   );
 }

@@ -17,13 +17,13 @@ Choose **Save to review** on a vocabulary, adjective, or kanji entry, or use the
 
 New cards are due immediately. Each round includes the cards due when you start. Recognition, recall, and reading share one schedule per word. Reading skips cards without a distinct reading. **Again** and **Hard** reset the interval to one or ten minutes. **Good** starts at one day and **Easy** at four days.
 
-Cards and schedules stay in IndexedDB in this browser. Export JSON before clearing site data or switching devices. Import adds missing cards and keeps existing schedules for matching Japanese spellings and readings.
+Cards and schedules save automatically in this browser using IndexedDB. Clearing site data removes them. They do not sync across devices.
 
 ### Writing from memory
 
 Open **Kana** or **Kanji** and choose a script under **Write from memory**. Each round shuffles all 46 basic hiragana, 46 basic katakana, or the available kanji. In **Recall**, draw from the prompt, check the whole attempt, then rate it. Each rating saves immediately. **Review → Writing practice** lets you revisit due characters separately from word cards.
 
-**Copy** shows a model above the pad and **Trace** shows a guide underneath your strokes. Neither changes the writing schedule. Backups include writing schedules. Drawings stay on the pad for the current attempt only.
+**Copy** shows a model above the pad and **Trace** shows a guide underneath your strokes. Neither changes the writing schedule. Drawings stay on the pad for the current attempt only.
 
 ## Run locally
 

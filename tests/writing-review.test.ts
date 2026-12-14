@@ -4,7 +4,7 @@ import { entries } from '../app/lib/content/content.ts';
 import strokeData from '../public/stroke-data.json' with { type: 'json' };
 import { writingCards, shuffleWriting } from '../app/lib/practice/writing-review.ts';
 import { firstMismatch } from '../app/lib/practice/stroke-check.ts';
-import { dueCards, newCard, parseBackup, rate, wordKey } from '../app/lib/practice/review.ts';
+import { dueCards, newCard, rate, wordKey } from '../app/lib/practice/review.ts';
 
 const ids = Object.keys(strokeData.characters);
 const cards = writingCards(entries, ids, []);
@@ -26,20 +26,16 @@ test('shuffled writing rounds cover the basic syllabaries and supported kanji on
   assert.equal(cards.find((c) => c.japanese === '山')?.reading, 'やま / サン');
   assert.deepEqual(writingCards(entries, [], []), []);
 });
-test('writing schedules survive backup separately from matching word cards', () => {
+test('writing schedules stay separate from matching word cards', () => {
   const mountain = cards.find((c) => c.japanese === '山')!;
   const word = newCard(mountain, 1);
   const writing = rate(mountain, 'Again', 100);
   assert.notEqual(wordKey(word), wordKey(writing));
-  const saved = parseBackup(JSON.stringify({ version: 1, cards: [word, writing] }));
-  assert.deepEqual(saved, [word, writing]);
+  const saved = [word, writing];
   assert.deepEqual(dueCards(saved, 'Recall', 70000), [word]);
   assert.deepEqual(
     writingCards(entries, ids, saved).find((c) => c.japanese === '山'),
     writing,
-  );
-  assert.throws(() =>
-    parseBackup(JSON.stringify({ version: 1, cards: [{ ...writing, writing: 'other' }] })),
   );
 });
 test('whole attempts flag reversed, missing, extra and out-of-order strokes', () => {

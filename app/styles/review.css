@@ -103,12 +103,10 @@
   color: #686868;
   font-size: 12px;
 }
-.review-backup {
+.review-storage {
   border-top: 1px solid var(--line);
   padding-top: 22px;
   margin-top: 14px;
-}
-.review-backup p {
   font-size: 12px;
 }
 .review-answer {
