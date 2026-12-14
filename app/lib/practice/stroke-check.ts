@@ -34,3 +34,11 @@ export function checkStroke(actual: Point[], expected: Point[]) {
     a.reduce((n, p, i) => n + d(p, b[i]), 0) / a.length < 11
   );
 }
+
+// Compare only after submission so rejected strokes don't coach a recall attempt.
+export function firstMismatch(ink: Point[][], expected: Point[][]) {
+  for (let i = 0; i < expected.length; i++) {
+    if (!ink[i] || !checkStroke(ink[i], expected[i])) return i + 1;
+  }
+  return ink.length > expected.length ? expected.length + 1 : null;
+}

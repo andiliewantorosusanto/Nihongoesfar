@@ -1,15 +1,17 @@
+export type Script = 'Hiragana' | 'Katakana' | 'Kanji';
 export type Word = {
   japanese: string;
   reading: string;
   meaning: string;
   example?: { japanese: string; meaning: string };
 };
-export type Card = Word & { due: number; days: number };
+export type Card = Word & { due: number; days: number; writing?: Script };
 export const ratings = ['Again', 'Hard', 'Good', 'Easy'] as const;
 export type Rating = (typeof ratings)[number];
 export type Mode = 'Recognition' | 'Recall' | 'Reading';
 
-export function wordKey(word: Word) {
+export function wordKey(word: Word & { writing?: Script }) {
+  if (word.writing) return 'writing:' + word.japanese;
   return JSON.stringify([word.japanese.trim(), word.reading.trim()]);
 }
 
@@ -48,7 +50,7 @@ export function canRead(word: Word) {
 
 export function dueCards(cards: Card[], mode: Mode, now: number) {
   return cards
-    .filter((c) => c.due <= now && (mode !== 'Reading' || canRead(c)))
+    .filter((c) => !c.writing && c.due <= now && (mode !== 'Reading' || canRead(c)))
     .sort((a, b) => a.due - b.due);
 }
 
@@ -63,6 +65,10 @@ export function parseBackup(json: string): Card[] {
     if (
       !validText(c?.japanese) ||
       !validText(c.meaning) ||
+      (c.writing !== undefined &&
+        (c.due === 0 ||
+          !['Kanji', 'Hiragana', 'Katakana'].includes(c.writing) ||
+          Array.from(c.japanese.trim()).length !== 1)) ||
       typeof c.reading !== 'string' ||
       !Number.isSafeInteger(c.due) ||
       c.due < 0 ||
@@ -75,6 +81,6 @@ export function parseBackup(json: string): Card[] {
     ) {
       throw new Error('Invalid card');
     }
-    return { ...newCard(c, c.due), days: c.days };
+    return { ...newCard(c, c.due), days: c.days, ...(c.writing && { writing: c.writing }) };
   });
 }

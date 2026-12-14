@@ -1,3 +1,5 @@
+import WritingRound from './WritingRound';
+import { writingCards, type Script } from '../lib/practice/writing-review';
 import Review, { DeckContext, useDeck } from './Review';
 import { toRomaji } from '../lib/japanese/romaji';
 import { tenseTopicFor } from '../lib/guides/tense-topics';
@@ -183,6 +185,8 @@ export default function Notebook() {
   const deck = useDeck();
   const due = deck.cards.filter((c) => c.due <= deck.now).length;
   const [data, setData] = useState<State | null>(null);
+  const [writing, setWriting] = useState<Script | 'Due' | null>(null);
+  const characters = writingCards(data?.entries ?? [], data?.strokeIds ?? [], deck.cards);
   const [page, setPage] = useState('home');
   const [topicEntryId, setTopicEntryId] = useState('');
   const [entry, setEntry] = useState<Entry | null>(null);
@@ -306,7 +310,15 @@ export default function Notebook() {
           )}
         </div>
       );
-    if (page === 'review') return <Review />;
+    if (page === 'review')
+      return (
+        <Review
+          characters={characters}
+          onWriting={() =>
+            setWriting(characters.some((c) => c.due > 0 && c.due <= deck.now) ? 'Due' : 'Hiragana')
+          }
+        />
+      );
     if (page === 'home') return renderHomePage(data);
     return renderBookPage();
   }
@@ -363,6 +375,26 @@ export default function Notebook() {
             </div>
             {!topicBooks[page] && page !== 'vocabulary' && (
               <div className="book-practice-actions">{renderPracticeControls()}</div>
+            )}
+          </div>
+        )}
+        {(page === 'kana' || page === 'kanji') && (
+          <div className="writing-launch">
+            <PenLine size={17} />
+            <strong>Write from memory</strong>
+            {page === 'kana' ? (
+              <>
+                <button className="secondary" onClick={() => setWriting('Hiragana')}>
+                  Hiragana
+                </button>
+                <button className="secondary" onClick={() => setWriting('Katakana')}>
+                  Katakana
+                </button>
+              </>
+            ) : (
+              <button className="secondary" onClick={() => setWriting('Kanji')}>
+                Practice kanji
+              </button>
             )}
           </div>
         )}
@@ -724,6 +756,11 @@ export default function Notebook() {
             </footer>
           </main>
         </div>
+        {writing && (
+          <Modal label="Writing practice" onClose={() => setWriting(null)}>
+            <WritingRound initial={writing} cards={characters} close={() => setWriting(null)} />
+          </Modal>
+        )}
         {entry && data && (
           <Modal label={entry.title} onClose={() => setEntry(null)} wide>
             <EntryDetail

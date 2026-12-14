@@ -186,8 +186,17 @@ function exportCards(cards: Card[]) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-export default function Review() {
-  const { cards, keys, ready, error, busy, save, now } = useContext(DeckContext)!;
+export default function Review({
+  onWriting,
+  characters,
+}: {
+  onWriting: () => void;
+  characters: Card[];
+}) {
+  const { cards: all, keys, ready, error, busy, save, now } = useContext(DeckContext)!;
+  const cards = all.filter((c) => !c.writing);
+  const writing = all.filter((c) => c.writing).sort((a, b) => a.due - b.due);
+  const writingDue = writing.filter((c) => c.due <= now).length;
   const [mode, setMode] = useState<Mode>('Recognition');
   const [queue, setQueue] = useState<Card[] | null>(null);
   const [adding, setAdding] = useState(false);
@@ -203,6 +212,38 @@ export default function Review() {
       t.toLowerCase().includes(query.trim().toLowerCase()),
     ),
   );
+  function renderCards(matches: Card[]) {
+    return matches
+      .sort((a, b) => a.due - b.due)
+      .map((c) => (
+        <div className="review-row" key={wordKey(c)}>
+          <div>
+            <strong lang="ja">{c.japanese}</strong> <small>{c.reading}</small>
+            <p>{c.meaning}</p>
+          </div>
+          <small>{dueLabel(c.due, now)}</small>
+          <button
+            className="icon-button"
+            disabled={busy}
+            aria-label={(c.writing ? 'Remove writing schedule for ' : 'Remove ') + c.japanese}
+            onClick={() => {
+              if (
+                confirm(
+                  c.writing
+                    ? 'Remove the writing schedule for ' + c.japanese + '?'
+                    : 'Remove ' + c.japanese + ' and its review schedule?',
+                )
+              ) {
+                setMessage('');
+                void save({ remove: wordKey(c) });
+              }
+            }}
+          >
+            <Trash2 size={16} />
+          </button>
+        </div>
+      ));
+  }
   if (queue)
     return (
       <div className="review">
@@ -323,6 +364,27 @@ export default function Review() {
         )}
       </section>
       <div className="review-bar">
+        <div>
+          <h2>Writing · {writingDue} due</h2>
+          <p>
+            {writing.length
+              ? writing.length +
+                ' scheduled' +
+                (!writingDue ? ' · Next review ' + dueLabel(writing[0].due, now) : '')
+              : 'Practice kana and kanji from memory.'}
+          </p>
+        </div>
+        <button className="secondary" onClick={onWriting}>
+          Writing practice
+        </button>
+      </div>
+      {!!writing.length && (
+        <details className="writing-schedules">
+          <summary>Writing schedules</summary>
+          {renderCards(writing)}
+        </details>
+      )}
+      <div className="review-bar">
         <h2>My words · {cards.length}</h2>
         {!!cards.length && (
           <input
@@ -335,36 +397,13 @@ export default function Review() {
         )}
       </div>
       {!matches.length && !!cards.length && <p>No matching words.</p>}
-      {matches
-        .sort((a, b) => a.due - b.due)
-        .map((c) => (
-          <div className="review-row" key={wordKey(c)}>
-            <div>
-              <strong lang="ja">{c.japanese}</strong> <small>{c.reading}</small>
-              <p>{c.meaning}</p>
-            </div>
-            <small>{dueLabel(c.due, now)}</small>
-            <button
-              className="icon-button"
-              disabled={busy}
-              aria-label={'Remove ' + c.japanese}
-              onClick={() => {
-                if (confirm('Remove ' + c.japanese + ' and its review schedule?')) {
-                  setMessage('');
-                  void save({ remove: wordKey(c) });
-                }
-              }}
-            >
-              <Trash2 size={16} />
-            </button>
-          </div>
-        ))}
+      {renderCards(matches)}
       <div className="review-backup">
         <p>
           Saved only in this browser. Export a backup before clearing site data or switching
           devices. Import keeps existing cards and schedules.
         </p>
-        <button className="secondary" disabled={!cards.length} onClick={() => exportCards(cards)}>
+        <button className="secondary" disabled={!all.length} onClick={() => exportCards(all)}>
           Export JSON
         </button>{' '}
         <button
@@ -384,8 +423,17 @@ export default function Review() {
             e.target.value = '';
             if (!selected) return;
             try {
-              const result = await save({ add: parseBackup(await selected.text()) });
-              if (result) setMessage('Words added: ' + (result.length - cards.length));
+              const incoming = parseBackup(await selected.text());
+              if (
+                incoming.some(
+                  (c) =>
+                    c.writing &&
+                    !characters.some((x) => x.writing === c.writing && x.japanese === c.japanese),
+                )
+              )
+                throw new Error('Unknown character');
+              const result = await save({ add: incoming });
+              if (result) setMessage('Cards added: ' + (result.length - all.length));
             } catch {
               setMessage('Invalid backup. Choose a JSON file exported from Review.');
             }

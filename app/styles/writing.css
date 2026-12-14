@@ -72,3 +72,95 @@
 .big {
   font-size: 60px;
 }
+
+.writing-launch,
+.writing-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+.writing-launch strong {
+  font-weight: 500;
+  margin-right: auto;
+}
+.writing-setup > label,
+.writing-setup fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.writing-setup select,
+.writing-setup fieldset label {
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+.writing-setup fieldset {
+  border: 0;
+  padding: 0;
+}
+.writing-setup legend {
+  margin-bottom: 10px;
+}
+.writing-setup fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.writing-setup label:has(:checked) {
+  background: #fcfaf6;
+  border-color: #c9b897;
+}
+.writing-setup input {
+  accent-color: #72512b;
+}
+.writing-setup small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+}
+.writing-round {
+  text-align: center;
+}
+.writing-round .writing {
+  max-width: min(100%, 40dvh, 340px);
+}
+.writing-round .writing-tools {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.writing-round .writing-feedback {
+  min-height: 0;
+  margin: 10px 0;
+}
+.writing-round .writing small {
+  margin: 8px 0 16px;
+}
+.writing-round .writing-result {
+  justify-content: center;
+  margin: 6px 0 0;
+}
+.writing-result strong,
+.writing-model {
+  font-size: 48px;
+  font-weight: 400;
+}
+.writing-model {
+  margin-bottom: 10px;
+}
+.writing-round .writing:has(.writing-result) .writing-tools {
+  justify-content: center;
+  margin: 0;
+}
+.writing-schedules summary {
+  cursor: pointer;
+  font-size: 13px;
+  margin-bottom: 12px;
+}

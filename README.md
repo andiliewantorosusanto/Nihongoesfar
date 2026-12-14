@@ -19,6 +19,12 @@ New cards are due immediately. Each round includes the cards due when you start.
 
 Cards and schedules stay in IndexedDB in this browser. Export JSON before clearing site data or switching devices. Import adds missing cards and keeps existing schedules for matching Japanese spellings and readings.
 
+### Writing from memory
+
+Open **Kana** or **Kanji** and choose a script under **Write from memory**. Each round shuffles all 46 basic hiragana, 46 basic katakana, or the available kanji. In **Recall**, draw from the prompt, check the whole attempt, then rate it. Each rating saves immediately. **Review → Writing practice** lets you revisit due characters separately from word cards.
+
+**Copy** shows a model above the pad and **Trace** shows a guide underneath your strokes. Neither changes the writing schedule. Backups include writing schedules. Drawings stay on the pad for the current attempt only.
+
 ## Run locally
 
 Requires Node.js 24 or newer.
