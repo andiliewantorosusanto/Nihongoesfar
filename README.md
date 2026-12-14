@@ -11,6 +11,14 @@ It is useful alongside classes or self-study: review a confusing particle, check
 - **Kanji:** check readings, explore compound words, and practice writing.
 - **Vocabulary and adjectives:** look up words, meanings, readings, example sentences, and useful word forms. Guides to adjective sentence patterns and tenses live in Grammar.onunciation changes. Both tools are available from the top-right controls.
 
+## Review
+
+Choose **Save to review** on a vocabulary, adjective, or kanji entry, or use the bookmark beside a compound or grammar lesson word. Use **Review → Add word** for words from a mock test.
+
+New cards are due immediately. Each round includes the cards due when you start. Recognition, recall, and reading share one schedule per word. Reading skips cards without a distinct reading. **Again** and **Hard** reset the interval to one or ten minutes. **Good** starts at one day and **Easy** at four days.
+
+Cards and schedules stay in IndexedDB in this browser. Export JSON before clearing site data or switching devices. Import adds missing cards and keeps existing schedules for matching Japanese spellings and readings.
+
 ## Run locally
 
 Requires Node.js 24 or newer.

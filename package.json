@@ -2,7 +2,7 @@
   "name": "nihongoesfar",
   "version": "1.0.0",
   "private": true,
-  "description": "A minimal Japanese reference and practice notebook. White pages, readable Japanese, and direct access to every exercise. No accounts, studied-status tracking, review schedules, streaks, or saved answer history.",
+  "description": "A minimal Japanese reference and practice notebook. White pages, readable Japanese, and direct access to every exercise. Optional flashcards with browser-local review schedules.",
   "homepage": "https://github.com/andiliewantorosusanto/nihongoesfar#readme",
   "bugs": {
     "url": "https://github.com/andiliewantorosusanto/nihongoesfar/issues"

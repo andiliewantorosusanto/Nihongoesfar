@@ -1,7 +1,9 @@
+import Review, { DeckContext, useDeck } from './Review';
 import { toRomaji } from '../lib/japanese/romaji';
 import { tenseTopicFor } from '../lib/guides/tense-topics';
 import { useState, useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
 import {
+  Bookmark,
   BookOpen,
   Languages,
   ArrowRight,
@@ -178,6 +180,8 @@ function Modal({
 }
 
 export default function Notebook() {
+  const deck = useDeck();
+  const due = deck.cards.filter((c) => c.due <= deck.now).length;
   const [data, setData] = useState<State | null>(null);
   const [page, setPage] = useState('home');
   const [topicEntryId, setTopicEntryId] = useState('');
@@ -302,6 +306,7 @@ export default function Notebook() {
           )}
         </div>
       );
+    if (page === 'review') return <Review />;
     if (page === 'home') return renderHomePage(data);
     return renderBookPage();
   }
@@ -638,143 +643,152 @@ export default function Notebook() {
     );
   }
   return (
-    <div className="app">
-      <aside className={'sidebar ' + (menu ? 'is-open' : '')}>
-        <button type="button" className="brand" onClick={() => navigateToBook('home')}>
-          <span className="brand-name">
-            <span>Nihongo Notto</span>
-            <small className="jp" lang="ja">
-              日本語ノート
-            </small>
-          </span>
-        </button>
-        <nav aria-label="Study books">
-          <button
-            className={page === 'home' ? 'active' : ''}
-            onClick={() => navigateToBook('home')}
-          >
-            <BookOpen size={17} /> Overview
+    <DeckContext.Provider value={deck}>
+      <div className="app">
+        <aside className={'sidebar ' + (menu ? 'is-open' : '')}>
+          <button type="button" className="brand" onClick={() => navigateToBook('home')}>
+            <span className="brand-name">
+              <span>Nihongo Notto</span>
+              <small className="jp" lang="ja">
+                日本語ノート
+              </small>
+            </span>
           </button>
-          <span className="nav-label">BOOKS</span>
-          {books.map((b) => (
+          <nav aria-label="Study books">
             <button
-              key={b.id}
-              className={page === b.id ? 'active' : ''}
-              onClick={() => navigateToBook(b.id)}
+              className={page === 'home' ? 'active' : ''}
+              onClick={() => navigateToBook('home')}
             >
-              <b.icon size={17} />
-              {b.title}
+              <BookOpen size={17} /> Overview
             </button>
-          ))}
-        </nav>
-        <button className="sidebar-preferences" onClick={() => setSettings(true)}>
-          <Settings size={17} /> Preferences
-        </button>
-      </aside>
-      {menu && (
-        <button className="menu-overlay" aria-label="Close menu" onClick={() => setMenu(false)} />
-      )}
-      <div className="main-shell">
-        <header className="topbar">
-          <div className="breadcrumb">
             <button
-              className="icon-button mobile-menu"
-              aria-label="Open navigation"
-              aria-expanded={menu}
-              onClick={() => setMenu(!menu)}
+              className={page === 'review' ? 'active' : ''}
+              onClick={() => navigateToBook('review')}
             >
-              <Menu size={21} />
+              <Bookmark size={17} />
+              Review {due > 0 && <small className="review-count">{due}</small>}
             </button>
-            <span>Notebook</span>
-            <span className="slash">/</span>
-            <strong>{title}</strong>
-          </div>
-        </header>
-        <main>
-          {error && (
-            <div className="error" role="alert">
-              {error}
+            <span className="nav-label">BOOKS</span>
+            {books.map((b) => (
               <button
-                className="icon-button"
-                aria-label="Dismiss error"
-                onClick={() => setError('')}
+                key={b.id}
+                className={page === b.id ? 'active' : ''}
+                onClick={() => navigateToBook(b.id)}
               >
-                <X size={16} />
+                <b.icon size={17} />
+                {b.title}
+              </button>
+            ))}
+          </nav>
+          <button className="sidebar-preferences" onClick={() => setSettings(true)}>
+            <Settings size={17} /> Preferences
+          </button>
+        </aside>
+        {menu && (
+          <button className="menu-overlay" aria-label="Close menu" onClick={() => setMenu(false)} />
+        )}
+        <div className="main-shell">
+          <header className="topbar">
+            <div className="breadcrumb">
+              <button
+                className="icon-button mobile-menu"
+                aria-label="Open navigation"
+                aria-expanded={menu}
+                onClick={() => setMenu(!menu)}
+              >
+                <Menu size={21} />
+              </button>
+              <span>Notebook</span>
+              <span className="slash">/</span>
+              <strong>{title}</strong>
+            </div>
+          </header>
+          <main>
+            {error && (
+              <div className="error" role="alert">
+                {error}
+                <button
+                  className="icon-button"
+                  aria-label="Dismiss error"
+                  onClick={() => setError('')}
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            )}
+            {renderPage()}
+            <footer>
+              <a href="/credits.html" target="_blank" rel="noreferrer">
+                Credits & stroke data <ArrowUpRight size={12} />
+              </a>
+            </footer>
+          </main>
+        </div>
+        {entry && data && (
+          <Modal label={entry.title} onClose={() => setEntry(null)} wide>
+            <EntryDetail
+              entry={data.entries.find((e) => e.id === entry.id) || entry}
+              data={data}
+              busy={busy}
+              onOpen={openEntry}
+
+              onPractice={(word) => startPractice(undefined, entry.id, word)}
+            />
+          </Modal>
+        )}
+
+        {numberTool && (
+          <Modal
+            label={numberTool === 'converter' ? 'Number converter' : 'Number practice'}
+            onClose={() => setNumberTool(null)}
+          >
+            {numberTool === 'converter' ? (
+              <NumberTools />
+            ) : (
+              <NumberRangePractice mode={mode as NumberPracticeMode} />
+            )}
+          </Modal>
+        )}
+        {settings && data && (
+          <Modal label="Preferences" onClose={() => setSettings(false)}>
+            <p className="eyebrow">READING SUPPORT</p>
+            <h2>Preferences</h2>
+            <div className="preference-row">
+              <div>
+                <strong>Reading hints</strong>
+                <small>Show furigana and kana readings.</small>
+              </div>
+              <button
+                className={'switch ' + (data.preferences.furigana ? 'on' : '')}
+                role="switch"
+                aria-checked={data.preferences.furigana}
+                aria-label="Reading hints"
+                disabled={busy}
+                onClick={() => savePrefs()}
+              >
+                <i />
               </button>
             </div>
-          )}
-          {renderPage()}
-          <footer>
-            <a href="/credits.html" target="_blank" rel="noreferrer">
-              Credits & stroke data <ArrowUpRight size={12} />
-            </a>
-          </footer>
-        </main>
+          </Modal>
+        )}
+        {questions && data && (
+          <Modal label="Practice" onClose={() => setQuestions(null)} wide>
+            <Practice
+              key={practiceSerial}
+              entries={data.entries}
+              preferences={data.preferences}
+              questions={questions}
+              onClose={() => setQuestions(null)}
+              onNext={(e) => {
+                setQuestions(null);
+                openEntry(e);
+              }}
+              onRepeat={(e) => startPractice(undefined, e.id)}
+            />
+          </Modal>
+        )}
       </div>
-      {entry && data && (
-        <Modal label={entry.title} onClose={() => setEntry(null)} wide>
-          <EntryDetail
-            entry={data.entries.find((e) => e.id === entry.id) || entry}
-            data={data}
-            busy={busy}
-            onOpen={openEntry}
-
-            onPractice={(word) => startPractice(undefined, entry.id, word)}
-          />
-        </Modal>
-      )}
-
-      {numberTool && (
-        <Modal
-          label={numberTool === 'converter' ? 'Number converter' : 'Number practice'}
-          onClose={() => setNumberTool(null)}
-        >
-          {numberTool === 'converter' ? (
-            <NumberTools />
-          ) : (
-            <NumberRangePractice mode={mode as NumberPracticeMode} />
-          )}
-        </Modal>
-      )}
-      {settings && data && (
-        <Modal label="Preferences" onClose={() => setSettings(false)}>
-          <p className="eyebrow">READING SUPPORT</p>
-          <h2>Preferences</h2>
-          <div className="preference-row">
-            <div>
-              <strong>Reading hints</strong>
-              <small>Show furigana and kana readings.</small>
-            </div>
-            <button
-              className={'switch ' + (data.preferences.furigana ? 'on' : '')}
-              role="switch"
-              aria-checked={data.preferences.furigana}
-              aria-label="Reading hints"
-              disabled={busy}
-              onClick={() => savePrefs()}
-            >
-              <i />
-            </button>
-          </div>
-        </Modal>
-      )}
-      {questions && data && (
-        <Modal label="Practice" onClose={() => setQuestions(null)} wide>
-          <Practice
-            key={practiceSerial}
-            entries={data.entries}
-            preferences={data.preferences}
-            questions={questions}
-            onClose={() => setQuestions(null)}
-            onNext={(e) => {
-              setQuestions(null);
-              openEntry(e);
-            }}
-            onRepeat={(e) => startPractice(undefined, e.id)}
-          />
-        </Modal>
-      )}
-    </div>
+    </DeckContext.Provider>
   );
 }
 function KanaChart({
@@ -852,6 +866,7 @@ function practiceSkill(word: string | undefined, entryId: string | undefined, mo
   return mode;
 }
 function pageTitle(page: string, title?: string) {
+  if (page === 'review') return 'Review';
   if (page === 'home') return 'Overview';
   if (title) return title;
   return page === 'notes' ? 'My notes' : 'All entries';

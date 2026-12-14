@@ -1,3 +1,4 @@
+import { SaveWord } from './Review';
 import { wordForms } from '../lib/japanese/word-forms';
 import { useState } from 'react';
 import { ArrowRight, ChevronDown, Search } from 'lucide-react';
@@ -299,7 +300,9 @@ function EntryReferences({
                 {c.japanese}
               </span>
               <span lang="ja">{c.reading}</span>
-              <span>{c.meaning}</span>
+              <span>
+                {c.meaning} <SaveWord word={c} compact />
+              </span>
               <button
                 className="icon-button"
                 aria-label={'Practice reading ' + c.japanese}
@@ -367,6 +370,7 @@ export default function EntryDetail({
           <p className="reading">{entry.romaji || toRomaji(entry.reading)}</p>
         )}
         <p className="detail-meaning">{entry.meaning}</p>
+        <SaveWord word={{ ...entry, example: entry.examples[0] }} />
         <WordForms entry={entry} preferences={data.preferences} />
       </>
     );
@@ -408,8 +412,20 @@ export default function EntryDetail({
         {data.preferences.romaji && entry.romaji && <p className="reading">{entry.romaji}</p>}
         {!entry.references?.length && <p className="detail-meaning">{entry.meaning}</p>}
       </div>
+      {entry.kind === 'kanji' && (
+        <SaveWord
+          word={{
+            ...entry,
+            reading: [entry.on, entry.kun].filter(Boolean).join(' / ') || entry.reading,
+            example: entry.examples[0],
+          }}
+        />
+      )}
       {!calendar && entry.kind !== 'kanji' && (
         <div className="detail-actions">
+          {entry.kind === 'adjectives' && (
+            <SaveWord word={{ ...entry, example: entry.examples[0] }} />
+          )}
           <button
             className="primary"
             disabled={busy || !skillsFor(entry, data.strokeIds.includes(entry.japanese)).length}

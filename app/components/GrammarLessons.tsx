@@ -1,3 +1,4 @@
+import { SaveWord } from './Review';
 import { keyed } from '../lib/ui/list-keys';
 import type { Entry } from '../lib/content/content';
 import { Sentence, Furigana, JapaneseProse } from './Reading';
@@ -93,9 +94,28 @@ export function LessonIntro({
         </p>
       </div>
       <h3>See the pattern in three examples</h3>
-      {keyed(l.examples).map(({ value: example, key }) => (
-        <Sentence romaji={romaji} key={key} example={example} furigana={furigana} />
-      ))}
+      {keyed(l.examples).map(({ value: example, key }) => {
+        const words = l.vocabulary.filter((v) => example.japanese.includes(v.text));
+        return (
+          <div key={key}>
+            <Sentence romaji={romaji} example={example} furigana={furigana} />
+            {!!words.length && (
+              <details className="example-words">
+                <summary>Save words from this example</summary>
+                {words.map((v) => (
+                  <div key={v.text}>
+                    <SaveWord
+                      compact
+                      word={{ japanese: v.text, reading: v.reading, meaning: v.meaning, example }}
+                    />
+                    <span lang="ja">{v.text}</span> · {v.meaning}
+                  </div>
+                ))}
+              </details>
+            )}
+          </div>
+        );
+      })}
       <details className="lesson-vocabulary">
         <summary>Words used in this lesson</summary>
         <dl>
@@ -104,7 +124,18 @@ export function LessonIntro({
               <dt lang="ja">
                 <Furigana text={v.text} reading={v.reading} show={furigana} />
               </dt>
-              <dd>{v.meaning}</dd>
+              <dd>
+                {v.meaning}{' '}
+                <SaveWord
+                  compact
+                  word={{
+                    japanese: v.text,
+                    reading: v.reading,
+                    meaning: v.meaning,
+                    example: l.examples.find((ex) => ex.japanese.includes(v.text)),
+                  }}
+                />
+              </dd>
             </div>
           ))}
         </dl>
