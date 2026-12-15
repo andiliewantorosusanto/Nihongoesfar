@@ -1,0 +1,252 @@
+[
+  {
+    "text": "今日は 月曜日です。図書館は 月曜日と 木曜日が 休みです。あした 本を 返しに 行きます。",
+    "question": "いつ 本を 返しますか。",
+    "choices": ["火曜日", "月曜日", "木曜日", "水曜日"],
+    "explanation": "Tomorrow is Tuesday because today is Monday."
+  },
+  {
+    "text": "パンは 一つ 百円です。牛乳は 一つ 百五十円です。パンを 二つと 牛乳を 一つ 買いました。",
+    "question": "全部で いくらですか。",
+    "choices": ["三百五十円", "二百五十円", "三百円", "四百円"],
+    "explanation": "Two breads cost 200 yen. Add 150 yen for milk."
+  },
+  {
+    "text": "ゆきさんへ。先に 店に 入って ください。電車が 来ません。十分ぐらい おそく なります。けん",
+    "question": "ゆきさんは 何を しますか。",
+    "choices": ["店に入ります", "電車に乗ります", "家に帰ります", "駅に行きます"],
+    "explanation": "先に means to go ahead. Ken asks Yuki to enter the shop."
+  },
+  {
+    "text": "わたしは 毎朝 六時に 起きます。日曜日だけ 八時に 起きます。今日は 日曜日です。",
+    "question": "今日は 何時に 起きますか。",
+    "choices": ["八時", "六時", "七時", "九時"],
+    "explanation": "だけ marks Sunday as the exception."
+  },
+  {
+    "text": "学校まで 歩いて 三十分です。自転車で 十分です。今日は 雨ですから、バスで 行きます。",
+    "question": "今日は 何で 学校へ 行きますか。",
+    "choices": ["バス", "自転車", "電車", "車"],
+    "explanation": "The last sentence says the rain changes the plan to a bus ride."
+  },
+  {
+    "text": "母の 誕生日に、兄は 花を 買いました。わたしは ケーキを 作りました。父は 料理を しました。",
+    "question": "だれが ケーキを 作りましたか。",
+    "choices": ["わたし", "兄", "母", "父"],
+    "explanation": "わたし is the topic of the sentence about making cake."
+  },
+  {
+    "text": "お知らせ。あしたの 日本語の 授業は 二階の 教室では ありません。三階の 大きい 教室に 来て ください。",
+    "question": "あした どこで 勉強しますか。",
+    "choices": ["三階の教室", "二階の教室", "図書館", "一階の教室"],
+    "explanation": "ではありません rules out the second floor."
+  },
+  {
+    "text": "わたしの 犬は 白くて 小さいです。姉の 犬も 白いですが、大きいです。",
+    "question": "姉の 犬は どんな 犬ですか。",
+    "choices": ["白くて大きい", "白くて小さい", "黒くて大きい", "黒くて小さい"],
+    "explanation": "も tells us both dogs are white. The sister’s dog is big."
+  },
+  {
+    "text": "土曜日に 山へ 行きます。駅に 七時半に 来て ください。八時の 電車に 乗ります。",
+    "question": "何時に 駅で 会いますか。",
+    "choices": ["七時半", "八時", "八時半", "七時"],
+    "explanation": "Meet at 7:30 before the 8:00 train."
+  },
+  {
+    "text": "この 店は 朝 十時から 夜 八時までです。日曜日は 夕方 六時に 閉まります。",
+    "question": "日曜日の 夜 七時に 買い物が できますか。",
+    "choices": [
+      "いいえ、六時までです",
+      "はい、八時までです",
+      "はい、十時までです",
+      "いいえ、一日休みです"
+    ],
+    "explanation": "On Sundays the shop closes at six."
+  },
+  {
+    "text": "きのう 友だちから 本を 二冊 借りました。一冊は もう 読みました。もう 一冊は 今晩 読みます。",
+    "question": "まだ 読んでいない 本は 何冊ですか。",
+    "choices": ["一冊", "二冊", "三冊", "四冊"],
+    "explanation": "One of the two borrowed books remains unread."
+  },
+  {
+    "text": "あきさんへ。冷蔵庫に カレーが あります。ごはんは ありません。ごはんだけ 作って ください。母",
+    "question": "あきさんは 何を 作りますか。",
+    "choices": ["ごはん", "カレー", "パン", "サラダ"],
+    "explanation": "だけ limits the request to rice."
+  },
+  {
+    "text": "日本語の テストは 金曜日です。今日は 水曜日です。今日と あした、学校で 勉強します。",
+    "question": "何日間 学校で 勉強しますか。",
+    "choices": ["二日間", "一日", "三日間", "四日間"],
+    "explanation": "Today and tomorrow make two days."
+  },
+  {
+    "text": "うちから 駅まで 十五分 かかります。八時の 電車に 乗ります。七時五十分に 駅に 着きたいです。",
+    "question": "何時に うちを 出ますか。",
+    "choices": ["七時三十五分", "七時四十五分", "七時五十分", "八時十五分"],
+    "explanation": "Count back fifteen minutes from 7:50."
+  },
+  {
+    "text": "わたしは コーヒーが 好きです。でも、夜 飲むと 寝る ことが できません。夜は 水を 飲みます。",
+    "question": "どうして 夜 コーヒーを 飲みませんか。",
+    "choices": ["寝ることができませんから", "きらいですから", "高いですから", "ありませんから"],
+    "explanation": "The writer cannot sleep after drinking coffee at night."
+  },
+  {
+    "text": "駅の 前に 銀行が あります。銀行の 右に パン屋が あります。左に 花屋が あります。",
+    "question": "銀行の 左に 何が ありますか。",
+    "choices": ["花屋", "パン屋", "駅", "学校"],
+    "explanation": "左 refers to the left of the bank."
+  },
+  {
+    "text": "朝、父は 新聞を 読んでから、犬と 散歩します。それから 会社へ 行きます。",
+    "question": "父は 新聞を 読んだ あと、まず 何を しますか。",
+    "choices": ["散歩します", "会社へ行きます", "寝ます", "買い物をします"],
+    "explanation": "読んでから places the walk immediately after reading."
+  },
+  {
+    "text": "プールでは 食べ物を 食べないで ください。水は 飲んでも いいです。写真を とっては いけません。",
+    "question": "何を しても いいですか。",
+    "choices": ["水を飲みます", "写真をとります", "パンを食べます", "お菓子を食べます"],
+    "explanation": "てもいい explicitly permits drinking water."
+  },
+  {
+    "text": "旅行に シャツを 三枚 持って 行きました。旅行で 青い シャツを 二枚 買いました。全部 持って 帰りました。",
+    "question": "シャツを 何枚 持って 帰りましたか。",
+    "choices": ["五枚", "三枚", "二枚", "六枚"],
+    "explanation": "Three original shirts plus two new ones make five."
+  },
+  {
+    "text": "妹は 今年 十歳です。わたしは 妹より 三つ 上です。兄は わたしより 二つ 上です。",
+    "question": "兄は 今年 何歳ですか。",
+    "choices": ["十五歳", "十三歳", "十二歳", "十六歳"],
+    "explanation": "The writer is thirteen. The brother is two years older."
+  },
+  {
+    "text": "きのうは 雨でした。今日は いい 天気です。あしたは 雪が 降ります。",
+    "question": "いつ 雪が 降りますか。",
+    "choices": ["あした", "きのう", "今日", "おととい"],
+    "explanation": "あした introduces tomorrow’s snow."
+  },
+  {
+    "text": "先生へ。今日は 頭が 痛いですから、学校を 休みます。あした 宿題を 持って 行きます。ミナ",
+    "question": "ミナさんは どうして 休みますか。",
+    "choices": ["頭が痛いですから", "宿題がありませんから", "旅行に行きますから", "雨ですから"],
+    "explanation": "から gives the headache as the reason for staying home."
+  },
+  {
+    "text": "赤い かばんは 三千円です。黒い かばんは 二千円です。白い かばんは 四千円です。",
+    "question": "どの かばんが いちばん 安いですか。",
+    "choices": ["黒いかばん", "赤いかばん", "白いかばん", "全部同じです"],
+    "explanation": "The black bag costs the least at 2,000 yen."
+  },
+  {
+    "text": "きょうは 自転車が ありません。兄が 学校へ 乗って 行きました。わたしは 歩いて 行きます。",
+    "question": "だれが 自転車を 使いましたか。",
+    "choices": ["兄", "わたし", "父", "妹"],
+    "explanation": "兄 is the person who rode it to school."
+  },
+  {
+    "text": "駅から まっすぐ 行って、一つ目の 角を 左に 曲がって ください。右に 白い 建物が あります。そこが 病院です。",
+    "question": "どこで 曲がりますか。",
+    "choices": ["一つ目の角", "二つ目の角", "病院の前", "駅の中"],
+    "explanation": "一つ目の角 means the first corner."
+  },
+  {
+    "text": "うちには ねこが 三匹 います。二匹は 庭で 遊んでいます。もう 一匹は わたしの ベッドで 寝ています。",
+    "question": "庭に ねこが 何匹 いますか。",
+    "choices": ["二匹", "一匹", "三匹", "四匹"],
+    "explanation": "Two cats are playing outside. The third is sleeping."
+  },
+  {
+    "text": "映画は 二時に 始まって 四時に 終わります。映画の あとで 友だちと お茶を 飲みます。",
+    "question": "何時から 映画を 見ますか。",
+    "choices": ["二時", "四時", "三時", "五時"],
+    "explanation": "始まる marks the start at two."
+  },
+  {
+    "text": "学校の 食堂は 土曜日と 日曜日は 休みです。月曜日から 金曜日まで 昼ごはんを 食べる ことが できます。",
+    "question": "いつ 食堂で 食べる ことが できますか。",
+    "choices": ["金曜日", "土曜日", "日曜日", "土曜日と日曜日"],
+    "explanation": "Friday falls within Monday through Friday."
+  },
+  {
+    "text": "山田さんへ。青い ペンを 貸して ください。黒い ペンは 持っています。赤い ペンは いりません。リン",
+    "question": "リンさんは 何色の ペンを 借りたいですか。",
+    "choices": ["青", "黒", "赤", "白"],
+    "explanation": "貸してください is a request to lend the blue pen."
+  },
+  {
+    "text": "父は 中国人です。母は 日本人です。父と 中国語で 話します。母とは 日本語で 話します。",
+    "question": "母と 何語で 話しますか。",
+    "choices": ["日本語", "中国語", "英語", "韓国語"],
+    "explanation": "母とは shifts the topic to conversations with the mother."
+  },
+  {
+    "text": "図書館の 本は 一人 五冊までです。二週間で 返して ください。",
+    "question": "一人で 六冊 借りても いいですか。",
+    "choices": [
+      "いいえ、五冊までです",
+      "はい、六冊までです",
+      "いいえ、二冊までです",
+      "はい、十冊までです"
+    ],
+    "explanation": "五冊まで sets a maximum of five books per person."
+  },
+  {
+    "text": "友だちの うちで パーティーを します。わたしは 飲み物を 買います。友だちは 食べ物を 作ります。",
+    "question": "どこで パーティーを しますか。",
+    "choices": ["友だちのうち", "わたしのうち", "学校", "レストラン"],
+    "explanation": "The first sentence gives the venue."
+  },
+  {
+    "text": "月曜日と 水曜日に テニスを します。金曜日に 泳ぎます。土曜日は 何も しません。",
+    "question": "一週間に 何回 テニスを しますか。",
+    "choices": ["二回", "一回", "三回", "四回"],
+    "explanation": "Monday and Wednesday are the two tennis days."
+  },
+  {
+    "text": "来週 日本へ 行きます。東京に 三日、大阪に 二日 います。それから 国へ 帰ります。",
+    "question": "どちらに 長く いますか。",
+    "choices": ["東京", "大阪", "同じです", "どちらにも行きません"],
+    "explanation": "Three days in Tokyo is longer than two in Osaka."
+  },
+  {
+    "text": "今朝 パンを 食べませんでした。時間が ありませんでしたから、牛乳だけ 飲みました。",
+    "question": "今朝 何を 飲みましたか。",
+    "choices": ["牛乳", "水", "お茶", "コーヒー"],
+    "explanation": "牛乳だけ means only milk."
+  },
+  {
+    "text": "かさを 忘れました。わたしの かさは 黒くて 長いです。名前が 書いて あります。",
+    "question": "どれが わたしの かさですか。",
+    "choices": ["黒くて長いかさ", "黒くて短いかさ", "白くて長いかさ", "白くて短いかさ"],
+    "explanation": "The umbrella is both black and long."
+  },
+  {
+    "text": "きのう デパートで 靴を 見ました。とても よかったですが、高かったですから、買いませんでした。",
+    "question": "どうして 靴を 買いませんでしたか。",
+    "choices": ["高かったですから", "小さかったですから", "古かったですから", "大きかったですから"],
+    "explanation": "高かったですから gives the high price as the reason."
+  },
+  {
+    "text": "あしたは 遠足です。お弁当と 水を 持って 来て ください。教科書は いりません。",
+    "question": "何を 持って 行きますか。",
+    "choices": ["お弁当と水", "教科書と水", "お弁当と教科書", "教科書だけ"],
+    "explanation": "The notice asks for lunch and water. Textbooks are unnecessary."
+  },
+  {
+    "text": "わたしの 部屋には 机が 二つ あります。窓の そばの 机は 妹のです。ドアの そばの 机は わたしのです。",
+    "question": "わたしの 机は どこですか。",
+    "choices": ["ドアのそば", "窓のそば", "部屋の外", "ベッドの上"],
+    "explanation": "The second desk, by the door, belongs to the writer."
+  },
+  {
+    "text": "今は 午後 三時です。母は 一時間前に 出かけました。五時に 帰ります。",
+    "question": "母は 何時に 出かけましたか。",
+    "choices": ["午後二時", "午後三時", "午後四時", "午後五時"],
+    "explanation": "One hour before 3 p.m. is 2 p.m."
+  }
+]

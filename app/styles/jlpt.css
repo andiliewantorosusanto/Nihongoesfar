@@ -1,0 +1,105 @@
+.jlpt .review-bar p {
+  margin: 0;
+}
+.jlpt-section,
+.jlpt-options button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  width: 100%;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 16px;
+}
+.jlpt-section {
+  padding: 24px 18px;
+  margin-bottom: 14px;
+}
+.jlpt-section strong {
+  font-size: 19px;
+  font-weight: 500;
+}
+.jlpt-section small {
+  display: block;
+  color: #656565;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.jlpt-section .eyebrow {
+  margin: 0;
+  color: #946a37;
+}
+.jlpt-section svg,
+.jlpt-feedback .primary {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.jlpt progress {
+  width: 100%;
+  height: 5px;
+  accent-color: #947047;
+  display: block;
+}
+.jlpt-prompt {
+  padding: 26px 18px;
+  background: #fcfaf6;
+  text-align: center;
+  margin: 16px 0;
+  border-radius: 7px;
+}
+.jlpt-prompt .jp {
+  line-height: 1.9;
+  font-size: 20px;
+  color: var(--ink);
+  margin: 0;
+}
+.jlpt-prompt .jp:only-child {
+  font-size: 26px;
+}
+.jlpt-prompt .jp + h3,
+.jlpt-prompt button + .jp {
+  margin-top: 16px;
+}
+.jlpt-prompt .text-button {
+  display: block;
+  margin: 14px auto 0;
+}
+.jlpt-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 10px;
+}
+.jlpt-options button {
+  font-size: 18px;
+  gap: 12px;
+  line-height: 1.5;
+}
+.jlpt-options small {
+  color: #777;
+  font-size: 12px;
+}
+.jlpt-section:hover,
+.jlpt-options button:enabled:hover {
+  background: #fcfaf6;
+  border-color: #bea680;
+}
+.jlpt-options button:disabled {
+  opacity: 1;
+}
+.jlpt-options .right {
+  background: #f0f7ef;
+  border-color: #6b9167;
+}
+.jlpt-options .wrong {
+  background: #fff3ef;
+  border-color: #ba6651;
+}
+.jlpt-feedback {
+  margin-top: 24px;
+}
+.jlpt-feedback p {
+  margin-top: 6px;
+  color: #505050;
+}

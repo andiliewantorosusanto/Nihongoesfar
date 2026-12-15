@@ -1,0 +1,602 @@
+[
+  {
+    "text": "おはようございます。",
+    "question": "",
+    "choices": ["おはようございます", "おやすみなさい", "いただきます"],
+    "explanation": "Return a morning greeting with おはようございます."
+  },
+  {
+    "text": "おやすみなさい。",
+    "question": "",
+    "choices": ["おやすみなさい", "いただきます", "おはようございます"],
+    "explanation": "Use おやすみなさい at bedtime."
+  },
+  {
+    "text": "いってきます。",
+    "question": "",
+    "choices": ["いってらっしゃい", "おかえりなさい", "ただいま"],
+    "explanation": "Say いってらっしゃい to someone leaving home."
+  },
+  {
+    "text": "ただいま。",
+    "question": "",
+    "choices": ["おかえりなさい", "いってきます", "いただきます"],
+    "explanation": "Welcome someone home with おかえりなさい."
+  },
+  {
+    "text": "どうもありがとうございます。",
+    "question": "",
+    "choices": ["どういたしまして", "おだいじに", "いってらっしゃい"],
+    "explanation": "どういたしまして means “you’re welcome”."
+  },
+  {
+    "text": "はじめまして。たなかです。どうぞよろしく。",
+    "question": "",
+    "choices": ["こちらこそ、よろしく", "いただきます", "おかえりなさい"],
+    "explanation": "こちらこそ returns the greeting at an introduction."
+  },
+  {
+    "text": "どうぞ、あがってください。",
+    "question": "",
+    "choices": ["おじゃまします", "いってらっしゃい", "ごちそうさまでした"],
+    "explanation": "Say おじゃまします when entering someone’s home."
+  },
+  {
+    "text": "ごはんができましたよ。どうぞ。",
+    "question": "",
+    "choices": ["いただきます", "おやすみなさい", "ただいま"],
+    "explanation": "Say いただきます before eating."
+  },
+  {
+    "text": "おげんきですか。",
+    "question": "",
+    "choices": ["はい、元気です", "はい、月曜日です", "はい、三人です"],
+    "explanation": "The speaker asks how you are."
+  },
+  {
+    "text": "おなまえは、なんですか。",
+    "question": "",
+    "choices": ["中村です", "日本です", "十時です"],
+    "explanation": "Give your name in response to お名前."
+  },
+  {
+    "text": "おくには、どちらですか。",
+    "question": "",
+    "choices": ["インドネシアです", "十八歳です", "会社員です"],
+    "explanation": "お国 asks for your country."
+  },
+  {
+    "text": "おしごとは、なんですか。",
+    "question": "",
+    "choices": ["先生です", "東京です", "四月です"],
+    "explanation": "The speaker asks about your job."
+  },
+  {
+    "text": "おいくつですか。",
+    "question": "",
+    "choices": ["二十歳です", "二十円です", "二十日です"],
+    "explanation": "おいくつ asks your age here."
+  },
+  {
+    "text": "いま、なんじですか。",
+    "question": "",
+    "choices": ["三時半です", "三時間です", "三人です"],
+    "explanation": "何時 asks for clock time."
+  },
+  {
+    "text": "きょうは、なんようびですか。",
+    "question": "",
+    "choices": ["木曜日です", "七時です", "一週間です"],
+    "explanation": "何曜日 asks for the day of the week."
+  },
+  {
+    "text": "たんじょうびは、いつですか。",
+    "question": "",
+    "choices": ["五月三日です", "五人です", "三つです"],
+    "explanation": "Give a date for a birthday."
+  },
+  {
+    "text": "ごかぞくは、なんにんですか。",
+    "question": "",
+    "choices": ["四人です", "四時です", "四本です"],
+    "explanation": "何人 asks for a number of people."
+  },
+  {
+    "text": "どこにすんでいますか。",
+    "question": "",
+    "choices": ["大阪です", "電車です", "来年です"],
+    "explanation": "住んでいます asks where you live."
+  },
+  {
+    "text": "まいにち、どうやってがっこうへいきますか。",
+    "question": "",
+    "choices": ["自転車で行きます", "七時に行きます", "兄と行きます"],
+    "explanation": "どうやって asks for the means of travel."
+  },
+  {
+    "text": "だれと、えいがをみましたか。",
+    "question": "",
+    "choices": ["友だちと見ました", "きのう見ました", "家で見ました"],
+    "explanation": "だれと asks for a companion."
+  },
+  {
+    "text": "きのう、なにをしましたか。",
+    "question": "",
+    "choices": ["本を読みました", "あした行きます", "駅です"],
+    "explanation": "きのう asks about a past activity."
+  },
+  {
+    "text": "どんなおんがくがすきですか。",
+    "question": "",
+    "choices": ["ジャズが好きです", "家で聞きます", "毎朝聞きます"],
+    "explanation": "どんな asks for the kind of music."
+  },
+  {
+    "text": "おちゃとコーヒーと、どちらがいいですか。",
+    "question": "",
+    "choices": ["お茶をお願いします", "はい、二時です", "駅の前です"],
+    "explanation": "Choose one of the two drinks."
+  },
+  {
+    "text": "このかばんは、いくらですか。",
+    "question": "",
+    "choices": ["千円です", "千人です", "千年です"],
+    "explanation": "いくら asks the price of the bag."
+  },
+  {
+    "text": "これは、だれのかさですか。",
+    "question": "",
+    "choices": ["わたしのです", "雨です", "きのうです"],
+    "explanation": "だれの asks who owns the umbrella."
+  },
+  {
+    "text": "すみません、トイレはどこですか。",
+    "question": "",
+    "choices": ["あそこです", "あしたです", "あの人です"],
+    "explanation": "あそこ points to a place."
+  },
+  {
+    "text": "このでんしゃは、しんじゅくへいきますか。",
+    "question": "",
+    "choices": ["はい、行きます", "はい、食べます", "はい、読みます"],
+    "explanation": "Confirm that the train goes to Shinjuku."
+  },
+  {
+    "text": "ここにすわってもいいですか。",
+    "question": "",
+    "choices": ["ええ、どうぞ", "はい、読みました", "いいえ、学生です"],
+    "explanation": "どうぞ gives permission to sit."
+  },
+  {
+    "text": "まどをしめてください。",
+    "question": "",
+    "choices": ["はい、しめます", "いいえ、飲みません", "はい、書きます"],
+    "explanation": "しめてください asks you to close the window."
+  },
+  {
+    "text": "もういちど、おねがいします。",
+    "question": "",
+    "choices": ["はい、もう一度言います", "はい、二人です", "はい、一時です"],
+    "explanation": "もう一度 asks you to repeat something."
+  },
+  {
+    "text": "いっしょに、ひるごはんをたべませんか。",
+    "question": "",
+    "choices": ["いいですね、食べましょう", "いいえ、白いです", "はい、駅です"],
+    "explanation": "ませんか offers an invitation. ましょう accepts it."
+  },
+  {
+    "text": "あした、ひまですか。",
+    "question": "",
+    "choices": ["いいえ、仕事があります", "いいえ、きのうです", "はい、赤いです"],
+    "explanation": "Having work tomorrow explains why you are busy."
+  },
+  {
+    "text": "にほんごは、どうですか。",
+    "question": "",
+    "choices": ["難しいですが、楽しいです", "日本人です", "日本へ行きます"],
+    "explanation": "どうですか asks for an opinion about Japanese."
+  },
+  {
+    "text": "きのうのえいがは、どうでしたか。",
+    "question": "",
+    "choices": ["おもしろかったです", "あしたです", "いすの下です"],
+    "explanation": "どうでしたか asks for a past impression."
+  },
+  {
+    "text": "なにか、のみませんか。",
+    "question": "",
+    "choices": ["水をください", "本を読みます", "七時に寝ます"],
+    "explanation": "The speaker offers something to drink."
+  },
+  {
+    "text": "あさごはんは、もうたべましたか。",
+    "question": "",
+    "choices": ["いいえ、まだです", "いいえ、来年です", "はい、三時に寝ます"],
+    "explanation": "まだです means “not yet”."
+  },
+  {
+    "text": "きょうは、どうしておそくなりましたか。",
+    "question": "",
+    "choices": ["バスが来ませんでしたから", "九時からです", "教室までです"],
+    "explanation": "どうして asks for a reason. The bus did not come."
+  },
+  {
+    "text": "どのくつが、あなたのですか。",
+    "question": "",
+    "choices": ["その黒いのです", "そこへ行きます", "その人です"],
+    "explanation": "黒いの refers to the black shoes."
+  },
+  {
+    "text": "にほんごのじしょが、ありますか。",
+    "question": "",
+    "choices": ["はい、あります", "はい、います", "はい、行きます"],
+    "explanation": "A dictionary is an object, so use あります."
+  },
+  {
+    "text": "もしもし、やまださんはいらっしゃいますか。",
+    "question": "",
+    "choices": ["はい、ちょっと待ってください", "はい、いただきます", "はい、おいしいです"],
+    "explanation": "On the phone, ask the caller to wait for Yamada."
+  },
+  {
+    "text": "かぜをひきました。",
+    "question": "",
+    "choices": ["お大事に", "おめでとうございます", "おかえりなさい"],
+    "explanation": "お大事に wishes a sick person well."
+  },
+  {
+    "text": "たんじょうび、おめでとうございます。",
+    "question": "",
+    "choices": ["ありがとうございます", "いってきます", "いただきます"],
+    "explanation": "Thank someone who wishes you a happy birthday."
+  },
+  {
+    "text": "すみません、このかんじはなんとよみますか。",
+    "question": "",
+    "choices": ["「やま」と読みます", "山へ行きます", "山が好きです"],
+    "explanation": "なんと読みますか asks how to read a character."
+  },
+  {
+    "text": "えきまで、どのぐらいかかりますか。",
+    "question": "",
+    "choices": ["十分ぐらいです", "十時です", "十人です"],
+    "explanation": "どのぐらいかかりますか asks how long it takes."
+  },
+  {
+    "text": "おみせは、なんじからですか。",
+    "question": "",
+    "choices": ["九時からです", "九人です", "九つです"],
+    "explanation": "何時から asks for the opening time."
+  },
+  {
+    "text": "にほんへ、いつきましたか。",
+    "question": "",
+    "choices": ["去年の四月です", "飛行機です", "姉とです"],
+    "explanation": "いつ asks when the speaker came to Japan."
+  },
+  {
+    "text": "しゅうに、なんかいおよぎますか。",
+    "question": "",
+    "choices": ["二回です", "二階です", "二人です"],
+    "explanation": "何回 asks frequency. 回 counts occasions."
+  },
+  {
+    "text": "なにで、てがみをかきましたか。",
+    "question": "",
+    "choices": ["ペンで書きました", "友だちに書きました", "家で書きました"],
+    "explanation": "何で asks what tool you used."
+  },
+  {
+    "text": "このにもつ、おもいですね。もちましょうか。",
+    "question": "",
+    "choices": ["ありがとうございます、お願いします", "いいえ、きのうです", "はい、食べましょう"],
+    "explanation": "ましょうか is an offer to carry the luggage."
+  },
+  {
+    "text": "きょうは、あついですね。",
+    "question": "",
+    "choices": ["そうですね、窓を開けましょう", "はい、学生です", "いいえ、三人です"],
+    "explanation": "Opening a window is a natural response to hot weather."
+  },
+  {
+    "text": "ろくじにあいましょう。あ、ごめんなさい。ろくじはんにしましょう。",
+    "question": "何時に 会いますか。",
+    "choices": ["六時半", "六時", "七時"],
+    "explanation": "The speaker changes six to half past six."
+  },
+  {
+    "text": "あかいりんごをふたつ、あおいりんごをみっつください。",
+    "question": "赤い りんごは いくつですか。",
+    "choices": ["二つ", "三つ", "五つ"],
+    "explanation": "ふたつ is the quantity of red apples."
+  },
+  {
+    "text": "きょうはあめです。じてんしゃはつかいません。でんしゃでいきます。",
+    "question": "何で 行きますか。",
+    "choices": ["電車", "自転車", "車"],
+    "explanation": "The bicycle is ruled out because of rain."
+  },
+  {
+    "text": "つくえのうえにほんがあります。かぎはほんのしたです。",
+    "question": "かぎは どこですか。",
+    "choices": ["本の下", "本の上", "机の下"],
+    "explanation": "ほんのした means under the book."
+  },
+  {
+    "text": "きのうはかようびでした。あしたテストがあります。",
+    "question": "テストは 何曜日ですか。",
+    "choices": ["木曜日", "水曜日", "火曜日"],
+    "explanation": "Yesterday was Tuesday, so tomorrow is Thursday."
+  },
+  {
+    "text": "コーヒーにさとうは、いりません。ぎゅうにゅうだけ、いれてください。",
+    "question": "何を 入れますか。",
+    "choices": ["牛乳だけ", "砂糖だけ", "牛乳と砂糖"],
+    "explanation": "だけ limits the request to milk."
+  },
+  {
+    "text": "あさ、シャワーをあびてから、ごはんをたべます。それから、はをみがきます。",
+    "question": "まず 何を しますか。",
+    "choices": ["シャワーを浴びます", "ごはんを食べます", "歯をみがきます"],
+    "explanation": "The shower comes before breakfast."
+  },
+  {
+    "text": "はははだいどころにいます。ちちはにわで、はなにみずをやっています。",
+    "question": "お父さんは どこですか。",
+    "choices": ["庭", "台所", "部屋"],
+    "explanation": "ちちはにわで places the father in the garden."
+  },
+  {
+    "text": "このシャツはにせんえんです。きょうは、はんがくです。",
+    "question": "今日は いくらですか。",
+    "choices": ["千円", "二千円", "三千円"],
+    "explanation": "はんがく means half price, so halve 2,000 yen."
+  },
+  {
+    "text": "わたしはまいにち、よるじゅういちじにねます。でも、きのうはくじにねました。",
+    "question": "きのう 何時に 寝ましたか。",
+    "choices": ["九時", "十一時", "十時"],
+    "explanation": "きのう introduces the exception to the usual bedtime."
+  },
+  {
+    "text": "あしたは、えきのまえではなくて、ぎんこうのまえでまってください。",
+    "question": "どこで 待ちますか。",
+    "choices": ["銀行の前", "駅の前", "銀行の中"],
+    "explanation": "ではなくて corrects the station to the bank."
+  },
+  {
+    "text": "きっぷをかってから、みぎのかいだんをのぼってください。",
+    "question": "まず 何を しますか。",
+    "choices": ["切符を買います", "階段を上ります", "電車に乗ります"],
+    "explanation": "かってから puts buying the ticket first."
+  },
+  {
+    "text": "あねがふたりと、おとうとがひとりいます。",
+    "question": "お姉さんは 何人ですか。",
+    "choices": ["二人", "一人", "三人"],
+    "explanation": "あねがふたり means two older sisters."
+  },
+  {
+    "text": "あさはパンをたべます。ひるはうどんで、よるはカレーです。",
+    "question": "昼に 何を 食べますか。",
+    "choices": ["うどん", "パン", "カレー"],
+    "explanation": "ひる is lunchtime."
+  },
+  {
+    "text": "わたしのたんじょうびは、しがつのようかです。あにのたんじょうびは、しがつのよっかです。",
+    "question": "お兄さんの 誕生日は いつですか。",
+    "choices": ["四月四日", "四月八日", "八月四日"],
+    "explanation": "よっか means the fourth. ようか means the eighth."
+  },
+  {
+    "text": "このバスは、びょういんにはいきません。びょういんへは、にばんのバスにのってください。",
+    "question": "何番の バスに 乗りますか。",
+    "choices": ["二番", "一番", "三番"],
+    "explanation": "にばん is the number two bus."
+  },
+  {
+    "text": "いぬはすきですが、ねこはちょっとこわいです。うちにはとりがいます。",
+    "question": "家に 何が いますか。",
+    "choices": ["鳥", "犬", "猫"],
+    "explanation": "The speaker likes dogs but keeps a bird."
+  },
+  {
+    "text": "がっこうはくじにはじまります。はちじよんじゅっぷんに、きょうしつにきてください。",
+    "question": "何時に 教室に 行きますか。",
+    "choices": ["八時四十分", "九時", "八時十四分"],
+    "explanation": "Arrive at 8:40 before school starts at nine."
+  },
+  {
+    "text": "あしたのパーティーに、わたしはジュースをもっていきます。たなかさんはケーキをおねがいします。",
+    "question": "田中さんは 何を 持って 行きますか。",
+    "choices": ["ケーキ", "ジュース", "お茶"],
+    "explanation": "Tanaka is asked to bring cake."
+  },
+  {
+    "text": "すみません。くろいくつはおおきいです。そのちゃいろいくつをみせてください。",
+    "question": "どの 靴を 見たいですか。",
+    "choices": ["茶色の靴", "黒い靴", "白い靴"],
+    "explanation": "ちゃいろい means brown. The black pair is too big."
+  },
+  {
+    "text": "まいしゅう、げつようびときんようびに、にほんごをならいます。",
+    "question": "一週間に 何回 勉強しますか。",
+    "choices": ["二回", "一回", "三回"],
+    "explanation": "Monday and Friday make two lessons a week."
+  },
+  {
+    "text": "としょかんでほんをかりました。そのあと、きっさてんでともだちにあいました。",
+    "question": "どこで 友だちに 会いましたか。",
+    "choices": ["喫茶店", "図書館", "学校"],
+    "explanation": "きっさてん is the café where they met."
+  },
+  {
+    "text": "れいぞうこにたまごがむっつありました。けさ、ふたつつかいました。",
+    "question": "今 いくつ ありますか。",
+    "choices": ["四つ", "六つ", "二つ"],
+    "explanation": "Six eggs minus two leaves four."
+  },
+  {
+    "text": "こんどのにちようびは、うみへいきません。やまにのぼります。",
+    "question": "日曜日に どこへ 行きますか。",
+    "choices": ["山", "海", "川"],
+    "explanation": "The speaker will climb a mountain instead of visiting the sea."
+  },
+  {
+    "text": "きょうはあたまがいたいので、はやくかえります。",
+    "question": "どうして 早く 帰りますか。",
+    "choices": ["頭が痛いから", "おなかが痛いから", "足が痛いから"],
+    "explanation": "あたまがいたい means “I have a headache”."
+  },
+  {
+    "text": "わたしのへやは、にかいです。かいだんをあがって、ひだりのへやです。",
+    "question": "どの 部屋ですか。",
+    "choices": ["二階の左", "二階の右", "一階の左"],
+    "explanation": "にかい is the second floor and ひだり means left."
+  },
+  {
+    "text": "このみちはくるまがおおいです。あのはしをわたって、こうえんをとおりましょう。",
+    "question": "何を 渡りますか。",
+    "choices": ["橋", "道", "公園"],
+    "explanation": "はしをわたって means cross the bridge."
+  },
+  {
+    "text": "さんじからよじはんまで、ピアノをれんしゅうしました。",
+    "question": "どのぐらい 練習しましたか。",
+    "choices": ["一時間半", "三時間", "四時間半"],
+    "explanation": "From 3:00 to 4:30 is an hour and a half."
+  },
+  {
+    "text": "ちちにはネクタイを、ははには、はなをかいました。",
+    "question": "お母さんに 何を 買いましたか。",
+    "choices": ["花", "ネクタイ", "帽子"],
+    "explanation": "ははには introduces the gift for the mother."
+  },
+  {
+    "text": "あめがやみました。かさはもういりません。ぼうしをかぶっていきましょう。",
+    "question": "何を かぶりますか。",
+    "choices": ["帽子", "かさ", "くつ"],
+    "explanation": "ぼうし is a hat, worn with かぶる."
+  },
+  {
+    "text": "あしたはさむいですよ。あたたかいコートをきてください。",
+    "question": "あしたは どんな 天気ですか。",
+    "choices": ["寒いです", "暑いです", "暖かいです"],
+    "explanation": "さむい describes the weather. The coat is warm."
+  },
+  {
+    "text": "わたしはにほんに、きょねんのくがつにきました。らいねんのさんがつにかえります。",
+    "question": "いつ 国へ 帰りますか。",
+    "choices": ["来年の三月", "去年の九月", "今年の三月"],
+    "explanation": "らいねんのさんがつ means March next year."
+  },
+  {
+    "text": "あさ、しんぶんをよみます。よるはテレビをみないで、ラジオをききます。",
+    "question": "夜 何を しますか。",
+    "choices": ["ラジオを聞きます", "テレビを見ます", "新聞を読みます"],
+    "explanation": "みないで rules out watching television."
+  },
+  {
+    "text": "おおきいはこにはほんをいれてください。ちいさいはこにはしゃしんをいれてください。",
+    "question": "写真を どこに 入れますか。",
+    "choices": ["小さい箱", "大きい箱", "かばん"],
+    "explanation": "The small box is for photos."
+  },
+  {
+    "text": "きょうのじゅぎょうは、じゅうじからです。いま、くじよんじゅうごふんです。",
+    "question": "あと 何分ですか。",
+    "choices": ["十五分", "四十五分", "十分"],
+    "explanation": "There are fifteen minutes from 9:45 to 10:00."
+  },
+  {
+    "text": "としょかんでは、しずかにしてください。でんわはそとでおねがいします。",
+    "question": "どこで 電話を しますか。",
+    "choices": ["外", "図書館の中", "教室"],
+    "explanation": "そとで asks you to make calls outside."
+  },
+  {
+    "text": "りょこうは、ふつかからいつかまでです。むいかにしごとをはじめます。",
+    "question": "何日から 仕事ですか。",
+    "choices": ["六日", "五日", "二日"],
+    "explanation": "むいか is the sixth, after the trip ends."
+  },
+  {
+    "text": "きょうはしろいシャツに、あおいズボンをはいています。くつはくろです。",
+    "question": "ズボンは 何色ですか。",
+    "choices": ["青", "白", "黒"],
+    "explanation": "あおい modifies the trousers."
+  },
+  {
+    "text": "たまごはあります。パンとバターがありません。かってきてください。",
+    "question": "何を 買いますか。",
+    "choices": ["パンとバター", "たまごとパン", "たまごとバター"],
+    "explanation": "Eggs are already available. Bread and butter are missing."
+  },
+  {
+    "text": "あした、わたしはそうじをします。いもうとはせんたくをします。あにはりょうりをします。",
+    "question": "だれが 洗濯を しますか。",
+    "choices": ["妹", "兄", "わたし"],
+    "explanation": "いもうと is the younger sister."
+  },
+  {
+    "text": "えいがのきっぷは、おとながせんえん、こどもがごひゃくえんです。",
+    "question": "子ども 一人は いくらですか。",
+    "choices": ["五百円", "千円", "千五百円"],
+    "explanation": "こどもがごひゃくえん gives the child price."
+  },
+  {
+    "text": "けさ、うちをでるとき、さいふをわすれました。かぎとでんわはもっています。",
+    "question": "何を 忘れましたか。",
+    "choices": ["財布", "かぎ", "電話"],
+    "explanation": "さいふをわすれました means the speaker forgot their wallet."
+  },
+  {
+    "text": "ひこうきでにじかん、それからバスでさんじゅっぷんです。",
+    "question": "バスに どのぐらい 乗りますか。",
+    "choices": ["三十分", "二時間", "二時間半"],
+    "explanation": "The bus ride is the second part, thirty minutes."
+  },
+  {
+    "text": "きのう、さかなをたべました。きょうはにくがたべたいです。",
+    "question": "今日 何が 食べたいですか。",
+    "choices": ["肉", "魚", "野菜"],
+    "explanation": "にくがたべたい expresses today’s wish for meat."
+  },
+  {
+    "text": "あのめがねをかけているひとが、わたしのせんせいです。となりのひとは、いしゃです。",
+    "question": "眼鏡の 人は だれですか。",
+    "choices": ["先生", "医者", "学生"],
+    "explanation": "The teacher is wearing glasses."
+  },
+  {
+    "text": "まどをあけてください。ドアはしめてください。",
+    "question": "何を 開けますか。",
+    "choices": ["窓", "ドア", "箱"],
+    "explanation": "あけて is the request to open the window."
+  },
+  {
+    "text": "きょうはすいようびです。にもつは、あさってとどきます。",
+    "question": "荷物は 何曜日に 来ますか。",
+    "choices": ["金曜日", "木曜日", "水曜日"],
+    "explanation": "あさって is two days after Wednesday."
+  },
+  {
+    "text": "にほんごのほんは、うえのたなです。えいごのほんは、したのたなです。",
+    "question": "英語の 本は どこですか。",
+    "choices": ["下の棚", "上の棚", "机の上"],
+    "explanation": "したのたな is the lower shelf."
+  },
+  {
+    "text": "きのうは、うちでひとりでべんきょうしました。きょうは、ともだちとふたりでべんきょうします。",
+    "question": "きのうは 何人で 勉強しましたか。",
+    "choices": ["一人", "二人", "三人"],
+    "explanation": "ひとりで means alone. The pair studies together today."
+  },
+  {
+    "text": "こんや、しちじにでんわします。しちじはんに、うちをでます。",
+    "question": "何時に 電話を しますか。",
+    "choices": ["七時", "七時半", "八時"],
+    "explanation": "The call is at seven, half an hour before leaving."
+  }
+]

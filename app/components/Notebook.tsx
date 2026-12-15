@@ -3,9 +3,10 @@ import { writingCards, type Script } from '../lib/practice/writing-review';
 import Review, { DeckContext, useDeck } from './Review';
 import { toRomaji } from '../lib/japanese/romaji';
 import { tenseTopicFor } from '../lib/guides/tense-topics';
-import { useState, useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
+import { lazy, Suspense, useState, useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
 import {
   Bookmark,
+  GraduationCap,
   BookOpen,
   Languages,
   ArrowRight,
@@ -32,6 +33,7 @@ import NumbersGuide from './NumbersGuide';
 import NumberTools, { NumberRangePractice } from './NumberTools';
 import type { NumberPracticeMode } from '../lib/guides/number-practice';
 import { topicBooks, topicBookFor, topicBookEntries } from '../lib/guides/topic-books';
+const Jlpt = lazy(() => import('./Jlpt'));
 const books = [
   {
     id: 'kana',
@@ -309,6 +311,12 @@ export default function Notebook() {
             </button>
           )}
         </div>
+      );
+    if (page === 'jlpt')
+      return (
+        <Suspense fallback={<p>Loading practice…</p>}>
+          <Jlpt entries={data.entries} />
+        </Suspense>
       );
     if (page === 'review')
       return (
@@ -700,6 +708,12 @@ export default function Notebook() {
               <Bookmark size={17} />
               Review {due > 0 && <small className="review-count">{due}</small>}
             </button>
+            <button
+              className={page === 'jlpt' ? 'active' : ''}
+              onClick={() => navigateToBook('jlpt')}
+            >
+              <GraduationCap size={17} /> JLPT N5
+            </button>
             <span className="nav-label">BOOKS</span>
             {books.map((b) => (
               <button
@@ -903,6 +917,7 @@ function practiceSkill(word: string | undefined, entryId: string | undefined, mo
   return mode;
 }
 function pageTitle(page: string, title?: string) {
+  if (page === 'jlpt') return 'JLPT N5';
   if (page === 'review') return 'Review';
   if (page === 'home') return 'Overview';
   if (title) return title;

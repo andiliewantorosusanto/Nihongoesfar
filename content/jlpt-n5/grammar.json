@@ -1,0 +1,362 @@
+[
+  {
+    "text": "わたしは 毎朝 パン（　）食べます。",
+    "question": "",
+    "choices": ["を", "に", "で", "と"],
+    "explanation": "を marks what you eat."
+  },
+  {
+    "text": "これは 田中さん（　）かばんです。",
+    "question": "",
+    "choices": ["の", "を", "で", "へ"],
+    "explanation": "の connects the owner with the bag."
+  },
+  {
+    "text": "わたしは 学生です。妹（　）学生です。",
+    "question": "",
+    "choices": ["も", "に", "で", "を"],
+    "explanation": "も means “also”. Both siblings are students."
+  },
+  {
+    "text": "七時（　）起きます。",
+    "question": "",
+    "choices": ["に", "を", "で", "と"],
+    "explanation": "に marks a specific time."
+  },
+  {
+    "text": "学校（　）日本語を 勉強します。",
+    "question": "",
+    "choices": ["で", "を", "に", "へ"],
+    "explanation": "で marks where an activity happens."
+  },
+  {
+    "text": "バス（　）駅へ 行きます。",
+    "question": "",
+    "choices": ["で", "に", "を", "が"],
+    "explanation": "で marks the means of transport."
+  },
+  {
+    "text": "机の 上（　）本が あります。",
+    "question": "",
+    "choices": ["に", "を", "で", "へ"],
+    "explanation": "に marks where something exists."
+  },
+  {
+    "text": "ねこ（　）いますか。",
+    "question": "",
+    "choices": ["が", "を", "で", "へ"],
+    "explanation": "が marks the animal whose presence you are asking about."
+  },
+  {
+    "text": "友だち（　）いっしょに 映画を 見ます。",
+    "question": "",
+    "choices": ["と", "を", "が", "で"],
+    "explanation": "といっしょに means “together with”."
+  },
+  {
+    "text": "九時（　）五時まで 働きます。",
+    "question": "",
+    "choices": ["から", "へ", "が", "を"],
+    "explanation": "から marks the starting time."
+  },
+  {
+    "text": "この 店は 朝から 夜（　）開いています。",
+    "question": "",
+    "choices": ["まで", "を", "が", "へ"],
+    "explanation": "まで marks the end of the opening hours."
+  },
+  {
+    "text": "あなたは 何年生です（　）。",
+    "question": "",
+    "choices": ["か", "を", "が", "へ"],
+    "explanation": "か makes this a polite question."
+  },
+  {
+    "text": "はし（　）ごはんを 食べます。",
+    "question": "",
+    "choices": ["で", "を", "に", "が"],
+    "explanation": "で marks the tool used to eat."
+  },
+  {
+    "text": "日本（　）手紙を 送ります。",
+    "question": "",
+    "choices": ["へ", "を", "が", "と"],
+    "explanation": "へ marks the destination of the letter."
+  },
+  {
+    "text": "わたしは 音楽（　）好きです。",
+    "question": "",
+    "choices": ["が", "を", "へ", "で"],
+    "explanation": "Use が with 好き to name what you like."
+  },
+  {
+    "text": "わたしは 水（　）ほしいです。",
+    "question": "",
+    "choices": ["が", "へ", "で", "に"],
+    "explanation": "Use が for the thing you want with ほしい."
+  },
+  {
+    "text": "毎日 電車（　）乗ります。",
+    "question": "",
+    "choices": ["に", "で", "が", "へ"],
+    "explanation": "Use に for the vehicle you board."
+  },
+  {
+    "text": "次の 駅で 電車（　）おります。",
+    "question": "",
+    "choices": ["を", "に", "で", "が"],
+    "explanation": "を marks the vehicle you get off."
+  },
+  {
+    "text": "日曜日に 友だち（　）会います。",
+    "question": "",
+    "choices": ["に", "を", "で", "が"],
+    "explanation": "に marks the person you meet."
+  },
+  {
+    "text": "コーヒー（　）お茶、どちらが いいですか。",
+    "question": "",
+    "choices": ["と", "に", "を", "へ"],
+    "explanation": "と links the two options in a comparison."
+  },
+  {
+    "text": "きのう 学校へ（　）。",
+    "question": "",
+    "choices": ["行きました", "行きます", "行きません", "行きたいです"],
+    "explanation": "きのう means yesterday, so use the past tense."
+  },
+  {
+    "text": "先週は あまり（　）。",
+    "question": "",
+    "choices": ["忙しくなかったです", "忙しいです", "忙しくないです", "忙しいでした"],
+    "explanation": "あまり takes a negative here. The past negative of 忙しい is 忙しくなかった."
+  },
+  {
+    "text": "この 部屋は とても（　）です。",
+    "question": "",
+    "choices": ["静か", "静かな", "静かに", "静かく"],
+    "explanation": "A な-adjective drops な before です."
+  },
+  {
+    "text": "あれは（　）町です。",
+    "question": "",
+    "choices": ["にぎやかな", "にぎやか", "にぎやかに", "にぎやかの"],
+    "explanation": "Use な before a noun with にぎやか."
+  },
+  {
+    "text": "（　）本を 買いました。",
+    "question": "",
+    "choices": ["おもしろい", "おもしろいな", "おもしろく", "おもしろいの"],
+    "explanation": "An い-adjective directly modifies a noun."
+  },
+  {
+    "text": "きのうの 天気は（　）です。",
+    "question": "",
+    "choices": ["よかった", "いいでした", "よく", "いい"],
+    "explanation": "The past of いい is よかった."
+  },
+  {
+    "text": "この りんごは あまり（　）。",
+    "question": "",
+    "choices": ["甘くないです", "甘いです", "甘いでした", "甘いくないです"],
+    "explanation": "Use くない for the negative of an い-adjective."
+  },
+  {
+    "text": "去年、兄は 学生（　）。",
+    "question": "",
+    "choices": ["でした", "です", "ます", "あります"],
+    "explanation": "Use でした for a polite past noun sentence."
+  },
+  {
+    "text": "すみません、ここに 名前を（　）ください。",
+    "question": "",
+    "choices": ["書いて", "書き", "書く", "書いた"],
+    "explanation": "書く becomes 書いて before ください."
+  },
+  {
+    "text": "ちょっと（　）ください。",
+    "question": "",
+    "choices": ["待って", "待ち", "待つ", "待いて"],
+    "explanation": "The て-form of 待つ is 待って."
+  },
+  {
+    "text": "今、父は 新聞を（　）います。",
+    "question": "",
+    "choices": ["読んで", "読み", "読む", "読って"],
+    "explanation": "読む becomes 読んで. ています describes an action in progress."
+  },
+  {
+    "text": "ここで 写真を（　）も いいですか。",
+    "question": "",
+    "choices": ["とって", "とる", "とり", "とった"],
+    "explanation": "The て-form plus もいいですか asks for permission."
+  },
+  {
+    "text": "ここで たばこを（　）は いけません。",
+    "question": "",
+    "choices": ["すって", "すう", "すい", "すった"],
+    "explanation": "てはいけません expresses a prohibition."
+  },
+  {
+    "text": "日本へ（　）たいです。",
+    "question": "",
+    "choices": ["行き", "行く", "行って", "行った"],
+    "explanation": "Attach たい to the stem of 行きます."
+  },
+  {
+    "text": "デパートへ 靴を（　）に 行きます。",
+    "question": "",
+    "choices": ["買い", "買う", "買って", "買った"],
+    "explanation": "The verb stem before に行く tells the purpose of the trip."
+  },
+  {
+    "text": "朝ごはんを（　）から、学校へ 行きます。",
+    "question": "",
+    "choices": ["食べて", "食べ", "食べるの", "食べますの"],
+    "explanation": "てから means “after doing”."
+  },
+  {
+    "text": "寝る（　）歯を みがきます。",
+    "question": "",
+    "choices": ["前に", "後で", "中で", "上に"],
+    "explanation": "Dictionary form plus 前に means “before doing”."
+  },
+  {
+    "text": "宿題を した（　）、テレビを 見ました。",
+    "question": "",
+    "choices": ["あとで", "まえに", "なかに", "うえで"],
+    "explanation": "Use the past form plus あとで for the next action."
+  },
+  {
+    "text": "この かばんは 軽（　）、便利です。",
+    "question": "",
+    "choices": ["くて", "いで", "くに", "いくて"],
+    "explanation": "Change the final い to くて to connect descriptions."
+  },
+  {
+    "text": "この ホテルは きれい（　）、静かです。",
+    "question": "",
+    "choices": ["で", "くて", "に", "な"],
+    "explanation": "きれい is a な-adjective. Connect it with で."
+  },
+  {
+    "text": "（　）かばんは いくらですか。",
+    "question": "",
+    "choices": ["この", "これ", "ここ", "こちら"],
+    "explanation": "この goes directly before a noun."
+  },
+  {
+    "text": "（　）は わたしの えんぴつです。",
+    "question": "",
+    "choices": ["これ", "この", "その", "あの"],
+    "explanation": "これ can stand alone before は."
+  },
+  {
+    "text": "「トイレは（　）ですか。」「二階です。」",
+    "question": "",
+    "choices": ["どこ", "だれ", "いつ", "いくつ"],
+    "explanation": "どこ asks for a place."
+  },
+  {
+    "text": "「（　）と 来ましたか。」「母と 来ました。」",
+    "question": "",
+    "choices": ["だれ", "どこ", "いつ", "いくら"],
+    "explanation": "だれと asks who came along."
+  },
+  {
+    "text": "「これは（　）ですか。」「五百円です。」",
+    "question": "",
+    "choices": ["いくら", "いつ", "だれ", "どこ"],
+    "explanation": "いくら asks for a price."
+  },
+  {
+    "text": "「（　）行きますか。」「来週です。」",
+    "question": "",
+    "choices": ["いつ", "だれ", "どれ", "いくら"],
+    "explanation": "いつ asks when."
+  },
+  {
+    "text": "「（　）学校へ 行きますか。」「歩いて 行きます。」",
+    "question": "",
+    "choices": ["どうやって", "いくら", "だれ", "どれ"],
+    "explanation": "どうやって asks how you travel."
+  },
+  {
+    "text": "「りんごを（　）買いましたか。」「三つです。」",
+    "question": "",
+    "choices": ["いくつ", "何人", "何時", "何枚"],
+    "explanation": "いくつ asks how many things."
+  },
+  {
+    "text": "本を 三（　）借りました。",
+    "question": "",
+    "choices": ["さつ", "まい", "だい", "ひき"],
+    "explanation": "冊 counts bound books."
+  },
+  {
+    "text": "紙を 五（　）ください。",
+    "question": "",
+    "choices": ["まい", "にん", "さつ", "だい"],
+    "explanation": "枚 counts flat sheets."
+  },
+  {
+    "text": "車が 二（　）あります。",
+    "question": "",
+    "choices": ["だい", "ほん", "まい", "さつ"],
+    "explanation": "台 counts cars."
+  },
+  {
+    "text": "庭に 犬が 二（　）います。",
+    "question": "",
+    "choices": ["ひき", "だい", "さつ", "まい"],
+    "explanation": "匹 counts small animals. 二匹 is にひき."
+  },
+  {
+    "text": "教室に 学生が 五（　）います。",
+    "question": "",
+    "choices": ["にん", "ひき", "まい", "ほん"],
+    "explanation": "人 counts people. 五人 is ごにん."
+  },
+  {
+    "text": "テーブルの 下に いすが（　）。",
+    "question": "",
+    "choices": ["あります", "います", "します", "きます"],
+    "explanation": "Use あります for an inanimate chair."
+  },
+  {
+    "text": "公園に 子どもが（　）。",
+    "question": "",
+    "choices": ["います", "あります", "です", "します"],
+    "explanation": "Use います for people."
+  },
+  {
+    "text": "水を 一ぱい（　）。",
+    "question": "",
+    "choices": ["ください", "あります", "います", "です"],
+    "explanation": "A noun plus をください is a polite request."
+  },
+  {
+    "text": "いっしょに 昼ごはんを 食べ（　）か。",
+    "question": "",
+    "choices": ["ません", "ないで", "まして", "ますに"],
+    "explanation": "ませんか invites someone to join you."
+  },
+  {
+    "text": "お金が ない（　）、買いません。",
+    "question": "",
+    "choices": ["から", "まで", "を", "へ"],
+    "explanation": "から after a clause gives a reason."
+  },
+  {
+    "text": "わたしは 一度（　）外国へ 行った ことが ありません。",
+    "question": "",
+    "choices": ["も", "を", "へ", "が"],
+    "explanation": "一度も with a negative means “never”."
+  },
+  {
+    "text": "毎朝、顔を（　）、朝ごはんを 食べます。",
+    "question": "",
+    "choices": ["洗って", "洗う", "洗った", "洗います"],
+    "explanation": "Use the て-form to link actions in order."
+  }
+]

@@ -26,6 +26,7 @@
     "test:static": "npm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "jlpt:check": "node --test tests/jlpt.test.ts",
     "content:build": "node scripts/build-grammar.ts",
     "content:check": "node scripts/build-grammar.ts --check",
     "predev": "npm run content:build",

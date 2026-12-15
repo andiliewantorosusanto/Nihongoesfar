@@ -11,6 +11,34 @@ It is useful alongside classes or self-study: review a confusing particle, check
 - **Kanji:** check readings, explore compound words, and practice writing.
 - **Vocabulary and adjectives:** look up words, meanings, readings, example sentences, and useful word forms. Guides to adjective sentence patterns and tenses live in Grammar.onunciation changes. Both tools are available from the top-right controls.
 
+## JLPT N5 practice
+
+Open **JLPT N5** in the sidebar, choose 10, 25, 50 or a full section, then pick Vocabulary, Grammar & reading, or Listening. Questions and choices shuffle each round. Check the explanation after answering, save vocabulary to Review, or retry missed questions at the end. Scores count correct answers in this round only.
+
+Listening uses your browser’s Japanese voice. Choose **Play audio** to listen again or **Show transcript** to read along. These are original study exercises based on the [N5 sections](https://www.jlpt.jp/e/guideline/testsections.html). The round sizes and raw scores are for practice.
+
+### Add N5 questions
+
+Edit the JSON arrays in [content/jlpt-n5](content/jlpt-n5). The app calculates section sizes from these files.
+
+- In `vocabulary.json`, append four existing N5 spellings as one group, for example `["上", "下", "右", "左"]`. Use words from the vocabulary and adjective books with distinct readings. Positions one and three ask for readings, two and four ask for spellings. Each group adds four questions with notebook examples available in Review.
+- In `grammar.json`, use `（　）` for the blank and leave `question` empty.
+- In `reading.json`, write a short passage in `text` and a Japanese question in `question`.
+- In `listening.json`, write the spoken line in kana in `text`. Leave `question` empty for a natural reply or supply a comprehension question. Play it aloud to check pronunciation.
+
+Put the correct answer first in `choices`. Include two distractors for listening or three for grammar and reading. Check that only one choice fits and explain the clue in English. For example, append this object to the grammar array.
+
+```json
+{
+  "text": "えんぴつ（　）名前を 書きます。",
+  "question": "",
+  "choices": ["で", "へ", "を", "と"],
+  "explanation": "で marks the tool used to write your name."
+}
+```
+
+Run `npm run jlpt:check` to check the banks and shuffled rounds. Run the static build and tests before committing.
+
 ## Review
 
 Open **Review** and choose **Study 10 new words** for a shuffled round from the notebook. Choose vocabulary, adjectives, or both. Each rating saves that word and schedules its next review. Ending early leaves unrated words available for another round.
