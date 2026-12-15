@@ -256,8 +256,9 @@ export default function Notebook() {
         kind,
         entryId,
         word,
-        ...(kind === 'vocabulary'
+        ...(kind && ['vocabulary', 'kana', 'kanji', 'adjectives'].includes(kind)
           ? {
+              entryIds: filtered.map((e) => e.id),
               topic: topic === 'all' ? undefined : topic,
               level: level === 'all' ? undefined : level,
               tag: tag === 'all' ? undefined : tag,
@@ -948,7 +949,7 @@ function filterEntries(
       entry.id === 'study-family' ? 'family tree' : '',
       entry.japanese,
       entry.reading,
-      entry.romaji ?? '',
+      entry.romaji || toRomaji(entry.reading),
       entry.meaning,
       entry.note,
       ...entry.tags,
