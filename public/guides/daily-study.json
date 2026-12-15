@@ -1,0 +1,114 @@
+[
+  [
+    "Daily routine",
+    "Describe a normal morning",
+    "起きる 寝る 食べる 飲む 毎朝",
+    "日食飲",
+    "grammar-masu grammar-masen study-daily-routine",
+    "Polite|Polite negative"
+  ],
+  [
+    "Yesterday",
+    "Say what you did and skipped",
+    "昨日 見る 買う 読む 休む",
+    "見買読",
+    "grammar-verb-past study-past-tense",
+    "Polite past|Polite past negative"
+  ],
+  [
+    "Getting around",
+    "Choose に, へ, で and を",
+    "駅 学校 行く 帰る 電車",
+    "駅学電",
+    "grammar-de grammar-destination grammar-object",
+    "Polite|Polite negative"
+  ],
+  [
+    "Weather",
+    "Talk about hot and cold days",
+    "寒い 暑い 暖かい 涼しい 雨",
+    "天気雨",
+    "grammar-i-adjective study-adjective-forms",
+    "Polite past|Polite past negative"
+  ],
+  [
+    "Food and shopping",
+    "Change a verb and ask for something",
+    "魚 肉 水 買う 食べる",
+    "水食買",
+    "grammar-object grammar-te-request",
+    "Casual negative|Casual past|て-form"
+  ],
+  [
+    "Connected actions",
+    "Link two actions or make a request",
+    "書く 聞く 話す 待つ 歩く",
+    "書聞話",
+    "grammar-te-sequence grammar-te-request",
+    "て-form"
+  ],
+  [
+    "Week one review",
+    "Check routines, actions and descriptions",
+    "毎日 昨日 電車 暑い 買う",
+    "毎日車",
+    "grammar-object grammar-verb-past grammar-i-adjective",
+    "Mixed"
+  ],
+  [
+    "People and places",
+    "Say where people and objects are",
+    "人 子供 学校 机 本",
+    "人子本",
+    "grammar-imasu grammar-arimasu grammar-location",
+    "Polite|Polite negative"
+  ],
+  [
+    "Introductions",
+    "Introduce your family or ask about work",
+    "母 父 先生 学生 会社",
+    "母父先",
+    "grammar-desu grammar-question grammar-no",
+    "Polite past|Polite negative"
+  ],
+  [
+    "Time and travel",
+    "Say when and how you travel",
+    "午前 午後 時間 行く 来る",
+    "午時来",
+    "grammar-time-ni grammar-destination study-travel-when-how",
+    "Polite past|Polite past negative"
+  ],
+  [
+    "Descriptions",
+    "Join two descriptions",
+    "大きい 小さい 高い 静か 便利",
+    "大小高",
+    "grammar-description-de grammar-adjective-kute",
+    "Connecting descriptions|Polite negative"
+  ],
+  [
+    "Preferences",
+    "Say what you like and want",
+    "好き 嫌い 音楽 見る 飲む",
+    "見聞飲",
+    "grammar-suki grammar-tai grammar-hoshii",
+    "Polite negative|Casual past"
+  ],
+  [
+    "In progress",
+    "Say what someone is doing now",
+    "読む 書く 話す 休む 聞く",
+    "読書休",
+    "grammar-te-imasu grammar-te-sequence",
+    "て-form"
+  ],
+  [
+    "Week two review",
+    "Check time, preferences and locations",
+    "学校 時間 来る 小さい 好き",
+    "校時小",
+    "grammar-location grammar-suki grammar-te-imasu",
+    "Mixed"
+  ]
+]

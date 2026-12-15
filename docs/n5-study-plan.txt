@@ -1,0 +1,53 @@
+N5 PERSONAL STUDY PLAN
+
+For a learner who reads kana, understands simple sentences and wants to recall
+words, make sentences, change forms and write from memory. Start on Today.
+Keep the notebook available throughout. No accounts, streaks or catch-up debt.
+
+A session (about 30 minutes, adjustable)
+  1. Retry recent mistakes and review up to 15 due words.
+  2. Study five focus words. Retrieve Japanese from English or audio.
+  3. Change ten forms. Say each answer before checking the ending.
+  4. Build five sentences, moving from support to independent production.
+  5. Read three kanji in familiar words and draw them from memory.
+  6. Write five kana, favoring due characters and easily confused shapes.
+  7. Listen three times to different prompts. Try without a transcript first.
+On the seventh session, add a mixed N5 checkpoint. Review wrong answers.
+Aim for 8/10 unaided on a fresh drill. This is a study target, not a JLPT
+score. If an ending keeps going wrong, repeat that form before moving on.
+Continue at your own pace and advance manually. Missing days costs nothing.
+
+First rotation
+  1. Daily routine       Present and negative. Describe a normal morning.
+  2. Yesterday           Past and past negative. Say what you did and skipped.
+  3. Getting around      Choose に, へ, で and を for a trip.
+  4. Weather             Change adjectives and distinguish kinds of cold.
+  5. Food and shopping   Change common verbs and ask for something.
+  6. Connected actions   Connect events with て and make a request.
+  7. Checkpoint          Mix all three exam sections and retry mistakes.
+Second rotation
+  8. People and places   Describe where people and things are.
+  9. Introductions       Ask about family, work and school.
+ 10. Time and travel     Explain when and how you travel.
+ 11. Descriptions        Combine い and な adjectives.
+ 12. Preferences         Express likes and wants.
+ 13. Ongoing actions     Say what someone is doing now.
+ 14. Checkpoint          Try a fresh mix before repeating the rotation.
+
+Implementation order
+  1. Correct meaning checks, limit default kanji readings to beginner words
+     and carry visible book filters into practice. Keep dictionary lookup.
+  2. Add Today and a selectable study plan with a resumable local session.
+     Keep the books and standalone practice accessible.
+  3. Integrate due cards, typed recall, confusing words and automatic
+     skill-specific mistakes. Revisit misses on separate days.
+  4. Add dedicated sentence and form drills with models, explanations,
+     particles, tiles, translation, free writing and transformations.
+  5. Add reusable Japanese playback, dictation, short handwriting sets,
+     mixed checkpoints and retry. Verify the content and local state,
+     run static build, tests and formatting, then commit without pushing.
+
+Storage
+Use browser-local progress alongside existing IndexedDB cards. Keep only the
+current session, review schedules and unresolved mistakes. Clearing site data
+removes local progress. Speech depends on a Japanese voice on the device.

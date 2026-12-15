@@ -1,51 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Volume2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import type { Entry } from '../lib/content/types';
 import { n5Round, n5Sections, type Item } from '../lib/practice/jlpt';
 import { SaveWord } from './Review';
 import '../styles/jlpt.css';
 
-function AudioPrompt({ text, answered }: { text: string; answered: boolean }) {
-  const [failed, setFailed] = useState(!window.speechSynthesis || !window.SpeechSynthesisUtterance);
-  const [opened, setOpened] = useState(false);
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
-  function play() {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const line = new SpeechSynthesisUtterance(text);
-    line.lang = 'ja-JP';
-    line.rate = 0.9;
-    const voice = synth.getVoices().find((v) => /^ja(-|_|$)/i.test(v.lang));
-    if (voice) line.voice = voice;
-    line.onerror = (e) => {
-      if (e.error !== 'canceled' && e.error !== 'interrupted') setFailed(true);
-    };
-    synth.speak(line);
-  }
-  return (
-    <>
-      {!failed && (
-        <button className="secondary" onClick={play}>
-          <Volume2 size={17} /> Play audio
-        </button>
-      )}
-      {failed && (
-        <p role="status">
-          Japanese speech unavailable. Use the transcript or enable a Japanese voice on your device.
-        </p>
-      )}
-      {failed || answered || opened ? (
-        <p lang="ja" className="jp">
-          {text}
-        </p>
-      ) : (
-        <button className="text-button" onClick={() => setOpened(true)}>
-          Show transcript
-        </button>
-      )}
-    </>
-  );
-}
+import { AudioPrompt } from './AudioPrompt';
+import { remember } from '../lib/practice/mistakes';
+import { exam } from '../lib/practice/study';
 
 export default function Jlpt({ entries }: { entries: Entry[] }) {
   const sections = useMemo(() => n5Sections(entries), [entries]);
@@ -163,6 +125,7 @@ export default function Jlpt({ entries }: { entries: Entry[] }) {
                 }
                 disabled={!!selected}
                 onClick={() => {
+                  remember(exam(item), choice === item.answer);
                   setSelected(choice);
                   if (choice !== item.answer) setMisses([...misses, item]);
                 }}

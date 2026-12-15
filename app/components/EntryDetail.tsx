@@ -1,3 +1,4 @@
+import { AudioPrompt } from './AudioPrompt';
 import { SaveWord } from './Review';
 import { wordForms } from '../lib/japanese/word-forms';
 import { useState } from 'react';
@@ -268,6 +269,13 @@ function EntryReferences({
       )}
       {!!entry.compounds?.length && (
         <section className="compounds-section">
+          <h3>Learn first</h3>
+          {entry.examples.map((w) => (
+            <p key={w.japanese + w.reading}>
+              <AudioPrompt compact text={w.reading} />
+              <b>{w.japanese}</b> · {w.reading} · {w.meaning} <SaveWord compact word={w} />
+            </p>
+          ))}
           <div className="compound-heading">
             <h3>
               Compounds <span>{entry.compounds.length}</span>
@@ -301,7 +309,7 @@ function EntryReferences({
               </span>
               <span lang="ja">{c.reading}</span>
               <span>
-                {c.meaning} <SaveWord word={c} compact />
+                {c.meaning} <AudioPrompt compact text={c.reading} /> <SaveWord word={c} compact />
               </span>
               <button
                 className="icon-button"
@@ -369,7 +377,10 @@ export default function EntryDetail({
         {data.preferences.romaji && (
           <p className="reading">{entry.romaji || toRomaji(entry.reading)}</p>
         )}
-        <p className="detail-meaning">{entry.meaning}</p>
+        <p className="detail-meaning">
+          {entry.meaning}
+          <AudioPrompt compact text={entry.reading} />
+        </p>
         <SaveWord word={{ ...entry, example: entry.examples[0] }} />
         <WordForms entry={entry} preferences={data.preferences} />
       </>
@@ -410,7 +421,14 @@ export default function EntryDetail({
           </p>
         )}
         {data.preferences.romaji && entry.romaji && <p className="reading">{entry.romaji}</p>}
-        {!entry.references?.length && <p className="detail-meaning">{entry.meaning}</p>}
+        {!entry.references?.length && (
+          <p className="detail-meaning">
+            {entry.meaning}
+            {['kana', 'kanji', 'adjectives'].includes(entry.kind) && (
+              <AudioPrompt compact text={entry.reading || entry.japanese} />
+            )}
+          </p>
+        )}
       </div>
       {entry.kind === 'kanji' && (
         <SaveWord

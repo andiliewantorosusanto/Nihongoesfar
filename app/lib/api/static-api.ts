@@ -7,8 +7,10 @@ let library:
   Promise<{ content: Entry[]; preferences: { furigana: boolean; romaji: boolean } }> | undefined;
 export function staticResult(entries: Entry[], resource: string, b: any) {
   if (resource === 'practice') {
-    const selected =
-      b.kind === 'vocabulary'
+    const visible = b.entryIds ? new Set<string>(b.entryIds) : undefined;
+    const selected = visible
+      ? entries.filter((e) => visible.has(e.id))
+      : b.kind === 'vocabulary'
         ? entries.filter(
             (e) =>
               (b.topic === undefined || e.topic === b.topic) &&

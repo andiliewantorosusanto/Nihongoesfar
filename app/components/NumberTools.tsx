@@ -1,3 +1,4 @@
+import { remember } from '../lib/practice/mistakes';
 import { useState } from 'react';
 import { convertNumber, parseNumberInput } from '../lib/guides/number-converter';
 import { numberPracticeQuestion, type NumberPracticeMode } from '../lib/guides/number-practice';
@@ -111,6 +112,14 @@ export function NumberRangePractice({ mode }: { mode: NumberPracticeMode }) {
               event.preventDefault();
               const correct = session.question.answers.some(
                 (text) => normalize(text) === normalize(answer),
+              );
+              remember(
+                {
+                  ...session.question,
+                  skill: 'Numbers',
+                  note: 'Check the place value and sound changes.',
+                },
+                correct,
               );
               setFeedback(correct ? 'Correct!' : 'Try again, or reveal the answer.');
             }}

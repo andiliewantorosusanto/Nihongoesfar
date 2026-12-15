@@ -1,3 +1,4 @@
+import { AudioPrompt } from './AudioPrompt';
 import Scrollable from './Scrollable';
 import { keyed } from '../lib/ui/list-keys';
 import { toRomaji } from '../lib/japanese/romaji';
@@ -47,6 +48,8 @@ export function Sentence({
   const aligned = !!tokens?.length && tokens.every((t) => t.reading);
   return (
     <div className="sentence">
+      {' '}
+      <AudioPrompt compact text={example.japanese} />
       {tokens?.length ? (
         <div className="sentence-tokens" lang="ja">
           {keyed(tokens).map(({ value: t, key }) => (

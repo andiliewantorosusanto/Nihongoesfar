@@ -147,9 +147,14 @@ export function makePractice(
             exerciseId: exercise.id,
           });
       } else if (skill === 'reading' && e.kind === 'kanji' && e.compounds?.length) {
-        for (const word of new Set(
-          e.compounds.map((c) => c.japanese).filter((w) => !options.word || w === options.word),
-        ))
+        // Keep the full dictionary searchable, but quiz the notebook's own examples by default.
+        const targets = options.word
+          ? [options.word]
+          : e.examples.map((example) => example.japanese);
+        const available = targets.filter((word) => e.compounds!.some((c) => c.japanese === word));
+        if (!options.word && !available.length)
+          questions.push({ id: e.id + ':reading', entryId: e.id, skill });
+        for (const word of new Set(available))
           questions.push({ id: e.id + ':reading:' + word, entryId: e.id, skill, word });
       } else if (!options.word) questions.push({ id: e.id + ':' + skill, entryId: e.id, skill });
     }
@@ -225,6 +230,13 @@ function timeMeaningAliases(meaning: string): string[] {
   };
   return [...aliases, ...(common[meaning] || [])];
 }
+export function meaningAnswers(meaning: string) {
+  // Don't split usage notes such as "hot (objects; liquids)" into stray answers.
+  const plain = meaning.replace(/\s*\([^)]*\)/g, '').trim();
+  return [
+    ...new Set([meaning, plain, ...plain.split(/[;,/]/).map((s) => s.trim())].filter(Boolean)),
+  ];
+}
 export function answerFor(e: Entry, skill: Skill, word?: string, exerciseId?: string): string[] {
   if (skill === 'conjugation') return verbExercise(e, word)?.answers ?? [];
   if (exerciseId)
@@ -246,10 +258,7 @@ export function answerFor(e: Entry, skill: Skill, word?: string, exerciseId?: st
               .trim(),
           ]
         : []),
-      ...e.meaning
-        .split(/[;,/]/)
-        .map((s) => s.trim())
-        .filter(Boolean),
+      ...meaningAnswers(e.meaning),
     ];
   return [];
 }

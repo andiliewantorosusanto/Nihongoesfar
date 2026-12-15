@@ -1,3 +1,4 @@
+import { remember } from '../lib/practice/mistakes';
 import { useState } from 'react';
 import {
   numberGuide,
@@ -124,6 +125,21 @@ export default function NumbersGuide({
                 const half =
                   clock.minute === 30 &&
                   [convertNumber(clock.hour).kanji + '時半', hour.half.kana].includes(normalized);
+                remember(
+                  {
+                    skill: 'Time',
+                    prompt: clock.hour + ':' + String(clock.minute).padStart(2, '0'),
+                    answers: [
+                      kanji,
+                      kana,
+                      ...(clock.minute === 30
+                        ? [convertNumber(clock.hour).kanji + '時半', hour.half.kana]
+                        : []),
+                    ],
+                    note: kana,
+                  },
+                  normalized === kanji || normalized === kana || half,
+                );
                 setFeedback(
                   normalized === kanji || normalized === kana || half
                     ? 'Correct!'
