@@ -1,3 +1,5 @@
+import { writing } from '../lib/practice/study';
+import { remember } from '../lib/practice/mistakes';
 import { useContext, useState, useRef } from 'react';
 import { DeckContext } from './Review';
 import Writing from './Writing';
@@ -16,6 +18,7 @@ export default function WritingRound({
   close: () => void;
 }) {
   const { busy, error, save, now, ready } = useContext(DeckContext)!;
+  const [limit, setLimit] = useState(5);
   const [exercise, setExercise] = useState<Exercise>('Recall');
   const [group, setGroup] = useState(initial);
   const [queue, setQueue] = useState<WritingCard[]>([]);
@@ -43,6 +46,14 @@ export default function WritingRound({
                 {s} · {cards.filter((c) => c.writing === s).length}
               </option>
             ))}
+          </select>
+        </label>
+        <label>
+          Round size
+          <select value={limit} onChange={(e) => setLimit(Number(e.target.value))}>
+            <option value={5}>5 characters</option>
+            <option value={10}>10 characters</option>
+            <option value={0}>All characters</option>
           </select>
         </label>
         <fieldset>
@@ -78,9 +89,9 @@ export default function WritingRound({
         <button
           className="primary full"
           disabled={!pool.length || (exercise === 'Recall' && !ready)}
-          onClick={() => setQueue(shuffle(pool))}
+          onClick={() => setQueue(shuffle(pool).slice(0, limit || pool.length))}
         >
-          Start writing · {pool.length}
+          Start writing · {Math.min(limit || pool.length, pool.length)}
         </button>
       </section>
     );
@@ -130,7 +141,10 @@ export default function WritingRound({
                   key={r}
                   disabled={busy}
                   onClick={async () => {
-                    if (await save({ update: rate(card, r, Date.now()) })) advance();
+                    if (await save({ update: rate(card, r, Date.now()) })) {
+                      remember(writing(card), r !== 'Again');
+                      advance();
+                    }
                   }}
                 >
                   {r}

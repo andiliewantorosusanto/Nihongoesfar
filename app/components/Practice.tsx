@@ -1,3 +1,5 @@
+import { remember } from '../lib/practice/mistakes';
+import { bookDrill } from '../lib/practice/study';
 import { verbExercise, verbTargets } from '../lib/practice/verb-practice';
 import { useMemo, useState } from 'react';
 import type { Entry } from '../lib/content/content';
@@ -80,6 +82,10 @@ export default function Practice({
         answer,
         writingCorrect,
       });
+      remember(
+        bookDrill(entry, question.skill, checked.answers, exercise, question.word),
+        checked.correct,
+      );
       setResult(checked);
       if (!checked.correct) setHadMistake(true);
       else if (hadMistake && practiceType === 'all')

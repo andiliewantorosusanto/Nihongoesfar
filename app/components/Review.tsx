@@ -1,3 +1,6 @@
+import { AudioPrompt } from './AudioPrompt';
+import { matches, recall } from '../lib/practice/study';
+import { remember } from '../lib/practice/mistakes';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Bookmark, Trash2, ArrowRight } from 'lucide-react';
 import {
@@ -92,6 +95,7 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
   const { save, busy, error } = useContext(DeckContext)!;
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(false);
+  const [typed, setTyped] = useState('');
   const card = queue[index];
   if (!card)
     return (
@@ -105,7 +109,7 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
         </button>
       </section>
     );
-  const recall = mode === 'Recall';
+  const isRecall = mode === 'Recall';
   return (
     <>
       <div className="review-bar">
@@ -118,24 +122,44 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
       </div>
       <section className="review-sheet" aria-live="polite">
         <p>
-          {recall
+          {isRecall
             ? 'What’s the Japanese word?'
             : mode === 'Reading'
               ? 'How do you read this?'
               : 'What does this mean?'}
         </p>
-        <h2 className={recall ? '' : 'jp'} lang={recall ? 'en' : 'ja'}>
-          {recall ? card.meaning : card.japanese}
+        <h2 className={isRecall ? '' : 'jp'} lang={isRecall ? 'en' : 'ja'}>
+          {isRecall ? card.meaning : card.japanese}
         </h2>
         {mode === 'Recognition' && canRead(card) && <p lang="ja">{card.reading}</p>}
         {!shown ? (
-          <button className="primary" onClick={() => setShown(true)}>
-            Show answer
-          </button>
+          <form
+            className="review-controls"
+            onSubmit={(e) => {
+              e.preventDefault();
+              setShown(true);
+            }}
+          >
+            {isRecall && (
+              <input
+                aria-label="Japanese recall"
+                placeholder="Kanji, kana or romaji"
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+              />
+            )}
+            <button className="primary">{typed ? 'Check answer' : 'Show answer'}</button>
+          </form>
         ) : (
           <>
             <div className="review-answer">
-              {recall && (
+              {typed && (
+                <p role="status">
+                  {matches(recall(card), typed) ? 'Correct' : 'Compare your answer · ' + typed}
+                </p>
+              )}
+              <AudioPrompt compact text={card.reading || card.japanese} />
+              {isRecall && (
                 <h2 className="jp" lang="ja">
                   {card.japanese}
                 </h2>
@@ -145,7 +169,7 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
                   {card.reading} · {toRomaji(card.reading)}
                 </p>
               )}
-              {!recall && <h3>{card.meaning}</h3>}
+              {!isRecall && <h3>{card.meaning}</h3>}
               {card.example && (
                 <p>
                   <span lang="ja">{card.example.japanese}</span>
@@ -162,6 +186,11 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
                   disabled={busy}
                   onClick={async () => {
                     if (await save({ update: rate(card, r, Date.now()) })) {
+                      remember(
+                        recall(card, mode),
+                        r !== 'Again' && (!typed || matches(recall(card), typed)),
+                      );
+                      setTyped('');
                       setShown(false);
                       setIndex(index + 1);
                     }
@@ -182,9 +211,11 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
 
 export default function Review({
   entries,
+  onMistakes,
   onWriting,
 }: {
   entries: Entry[];
+  onMistakes: () => void;
   onWriting: () => void;
 }) {
   const { cards: all, keys, ready, error, busy, save, now } = useContext(DeckContext)!;
@@ -253,6 +284,9 @@ export default function Review({
         <h1>
           Review <span lang="ja">復習</span>
         </h1>
+        <button className="text-button" onClick={onMistakes}>
+          Review mistakes →
+        </button>
       </header>
       {error && <p role="alert">{error}</p>}
       <section className="review-sheet">

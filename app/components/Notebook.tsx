@@ -33,6 +33,8 @@ import NumbersGuide from './NumbersGuide';
 import NumberTools, { NumberRangePractice } from './NumberTools';
 import type { NumberPracticeMode } from '../lib/guides/number-practice';
 import { topicBooks, topicBookFor, topicBookEntries } from '../lib/guides/topic-books';
+const Study = lazy(() => import('./Study'));
+const activities = ['Study plan', 'Mistakes', 'Sentences', 'Forms', 'Writing', 'Listening'];
 const Jlpt = lazy(() => import('./Jlpt'));
 const books = [
   {
@@ -323,12 +325,25 @@ export default function Notebook() {
       return (
         <Review
           entries={data.entries}
+          onMistakes={() => navigateToBook('Mistakes')}
           onWriting={() =>
             setWriting(characters.some((c) => c.due > 0 && c.due <= deck.now) ? 'Due' : 'Hiragana')
           }
         />
       );
-    if (page === 'home') return renderHomePage(data);
+    if (page === 'home' || activities.includes(page))
+      return (
+        <Suspense fallback={<p>Opening study…</p>}>
+          <Study
+            key={page}
+            entries={data.entries}
+            characters={characters}
+            page={page}
+            go={navigateToBook}
+          />
+        </Suspense>
+      );
+    if (page === 'books') return renderHomePage(data);
     return renderBookPage();
   }
   function renderHomePage(data: State) {
@@ -700,7 +715,7 @@ export default function Notebook() {
               className={page === 'home' ? 'active' : ''}
               onClick={() => navigateToBook('home')}
             >
-              <BookOpen size={17} /> Overview
+              <BookOpen size={17} /> Today
             </button>
             <button
               className={page === 'review' ? 'active' : ''}
@@ -715,7 +730,23 @@ export default function Notebook() {
             >
               <GraduationCap size={17} /> JLPT N5
             </button>
+            <span className="nav-label">STUDY</span>
+            {activities.map((p) => (
+              <button
+                key={p}
+                className={page === p ? 'active' : ''}
+                onClick={() => navigateToBook(p)}
+              >
+                {p}
+              </button>
+            ))}
             <span className="nav-label">BOOKS</span>
+            <button
+              className={page === 'books' ? 'active' : ''}
+              onClick={() => navigateToBook('books')}
+            >
+              All books
+            </button>
             {books.map((b) => (
               <button
                 key={b.id}
@@ -920,7 +951,9 @@ function practiceSkill(word: string | undefined, entryId: string | undefined, mo
 function pageTitle(page: string, title?: string) {
   if (page === 'jlpt') return 'JLPT N5';
   if (page === 'review') return 'Review';
-  if (page === 'home') return 'Overview';
+  if (page === 'home') return 'Today';
+  if (page === 'books') return 'All books';
+  if (activities.includes(page)) return page;
   if (title) return title;
   return page === 'notes' ? 'My notes' : 'All entries';
 }

@@ -332,18 +332,18 @@ function RecognitionAnswer({
   answer: string;
   onAnswer: (value: string) => void;
 }>) {
-  const options = [
-    entry,
-    ...entries
-      .filter(
-        (candidate) =>
-          candidate.kind === 'kana' &&
-          candidate.japanese.length === entry.japanese.length &&
-          candidate.id !== entry.id,
-      )
-      .filter((_, index) => index % 13 === 3)
-      .slice(0, 3),
-  ].sort((a, b) => a.id.localeCompare(b.id));
+  const others = entries.filter(
+    (c) =>
+      c.kind === 'kana' &&
+      c.topic === entry.topic &&
+      c.japanese.length === entry.japanese.length &&
+      c.id !== entry.id &&
+      c.romaji !== entry.romaji,
+  );
+  const options = shuffled(
+    [entry, ...shuffled(others, entry.id).slice(0, 3)],
+    entry.id + '-choices',
+  );
   return (
     <div className="recognition-options">
       {options.map((option) => (
