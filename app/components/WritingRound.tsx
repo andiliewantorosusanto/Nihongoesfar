@@ -1,8 +1,8 @@
 import { useContext, useState, useRef } from 'react';
 import { DeckContext } from './Review';
 import Writing from './Writing';
-import { interval, rate, ratings } from '../lib/practice/review';
-import { shuffleWriting, type WritingCard, type Script } from '../lib/practice/writing-review';
+import { interval, rate, ratings, shuffle } from '../lib/practice/review';
+import type { WritingCard, Script } from '../lib/practice/writing-review';
 import { toRomaji } from '../lib/japanese/romaji';
 
 type Exercise = 'Trace' | 'Copy' | 'Recall';
@@ -78,7 +78,7 @@ export default function WritingRound({
         <button
           className="primary full"
           disabled={!pool.length || (exercise === 'Recall' && !ready)}
-          onClick={() => setQueue(shuffleWriting(pool))}
+          onClick={() => setQueue(shuffle(pool))}
         >
           Start writing · {pool.length}
         </button>

@@ -14,8 +14,7 @@
   overflow-wrap: anywhere;
 }
 .review-bar,
-.review-controls,
-.review form {
+.review-controls {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -70,20 +69,6 @@
   font-size: 13px;
   min-height: 41px;
   color: var(--ink);
-}
-.review form {
-  align-items: flex-end;
-  margin-bottom: 18px;
-}
-.review label {
-  display: grid;
-  gap: 6px;
-  font-size: 12px;
-  flex: 1 1 140px;
-  min-width: 0;
-}
-.review label input {
-  width: 100%;
 }
 .review-row {
   display: grid;

@@ -1,7 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { Bookmark, Plus, Trash2, ArrowRight } from 'lucide-react';
+import { Bookmark, Trash2, ArrowRight } from 'lucide-react';
 import {
   canRead,
+  newWordRound,
+  roundSize,
+  unseenWords,
+  type WordSource,
   dueCards,
   interval,
   newCard,
@@ -12,6 +16,7 @@ import {
   type Mode,
   type Word,
 } from '../lib/practice/review';
+import type { Entry } from '../lib/content/types';
 import { accessDeck, type Change } from '../lib/practice/review-store';
 import { toRomaji } from '../lib/japanese/romaji';
 
@@ -175,15 +180,26 @@ function Round({ queue, mode, close }: { queue: Card[]; mode: Mode; close: () =>
   );
 }
 
-export default function Review({ onWriting }: { onWriting: () => void }) {
+export default function Review({
+  entries,
+  onWriting,
+}: {
+  entries: Entry[];
+  onWriting: () => void;
+}) {
   const { cards: all, keys, ready, error, busy, save, now } = useContext(DeckContext)!;
   const cards = all.filter((c) => !c.writing);
   const writing = all.filter((c) => c.writing).sort((a, b) => a.due - b.due);
   const writingDue = writing.filter((c) => c.due <= now).length;
   const [mode, setMode] = useState<Mode>('Recognition');
   const [queue, setQueue] = useState<Card[] | null>(null);
-  const [adding, setAdding] = useState(false);
-  const [message, setMessage] = useState('');
+  const [source, setSource] = useState<WordSource>('all');
+  const pool = unseenWords(entries, keys, mode, source);
+  const count = Math.min(roundSize, pool.length);
+  function start(round: Card[]) {
+    setQueue(round);
+    window.scrollTo(0, 0);
+  }
   const [query, setQuery] = useState('');
   const due = dueCards(cards, mode, now);
   const next = cards
@@ -216,7 +232,6 @@ export default function Review({ onWriting }: { onWriting: () => void }) {
                     : 'Remove ' + c.japanese + ' and its review schedule?',
                 )
               ) {
-                setMessage('');
                 void save({ remove: wordKey(c) });
               }
             }}
@@ -238,112 +253,62 @@ export default function Review({ onWriting }: { onWriting: () => void }) {
         <h1>
           Review <span lang="ja">復習</span>
         </h1>
-        <button
-          className="secondary"
-          disabled={!ready}
-          onClick={() => {
-            setAdding(!adding);
-            setMessage('');
-          }}
-        >
-          {adding ? (
-            'Cancel'
-          ) : (
-            <>
-              <Plus size={15} />
-              Add word
-            </>
-          )}
-        </button>
       </header>
       {error && <p role="alert">{error}</p>}
-      {adding && (
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const fields = new FormData(e.currentTarget);
-            const card = newCard(
-              {
-                japanese: String(fields.get('japanese')),
-                reading: String(fields.get('reading')),
-                meaning: String(fields.get('meaning')),
-              },
-              Date.now(),
-            );
-            if (!card.japanese || !card.meaning) return setMessage('Enter a word and its meaning.');
-            if (keys.has(wordKey(card)))
-              return setMessage('This word and reading are already saved.');
-            if (await save({ add: card })) {
-              setAdding(false);
-              setQuery('');
-              setMessage('Saved ' + card.japanese + ' to review.');
-            }
-          }}
-        >
-          <label>
-            Japanese
-            <input name="japanese" placeholder="寒い" required />
-          </label>
-          <label>
-            Reading (optional)
-            <input name="reading" placeholder="さむい" />
-          </label>
-          <label>
-            Meaning
-            <input name="meaning" placeholder="Cold (weather)" required />
-          </label>
-          <button className="primary" disabled={busy}>
-            Save word
-          </button>
-        </form>
-      )}
-      {message && <p role="status">{message}</p>}
       <section className="review-sheet">
         <p className="eyebrow">Today’s review</p>
         <h2>
           {!ready
             ? 'Loading…'
-            : !cards.length
-              ? 'Save your first word'
-              : due.length
-                ? due.length + (due.length === 1 ? ' word due' : ' words due')
-                : next
-                  ? 'All caught up'
-                  : 'No reading cards'}
+            : due.length
+              ? due.length + (due.length === 1 ? ' word due' : ' words due')
+              : cards.length
+                ? 'All caught up'
+                : 'Notebook flashcards'}
         </h2>
         <p>
-          {!cards.length
-            ? 'Open a word and choose “Save to review”, or add a word from your last test.'
-            : !next
-              ? 'Add a reading that differs from the Japanese spelling.'
-              : !due.length
-                ? 'Next review · ' + dueLabel(next.due, now)
-                : 'Choose what to recall. All modes share one schedule per word.'}
+          {due.length
+            ? 'Review your saved words first, or try a new set.'
+            : next
+              ? 'Next review · ' + dueLabel(next.due, now)
+              : 'Rate each word to save it for review.'}
         </p>
-        {!!cards.length && (
-          <div className="review-controls">
-            <select
-              aria-label="Review mode"
-              value={mode}
-              onChange={(e) => setMode(e.target.value as Mode)}
-            >
-              <option value="Recognition">Recognition · Meaning</option>
-              <option value="Recall">Recall · Japanese</option>
-              <option value="Reading">Reading · Kana</option>
-            </select>
-            <button
-              className="primary"
-              disabled={!due.length || busy}
-              onClick={() => {
-                setQueue(due);
-                setMessage('');
-                window.scrollTo(0, 0);
-              }}
-            >
+        <div className="review-controls">
+          <select
+            aria-label="Review mode"
+            value={mode}
+            onChange={(e) => setMode(e.target.value as Mode)}
+          >
+            <option value="Recognition">Recognition · Meaning</option>
+            <option value="Recall">Recall · Japanese</option>
+            <option value="Reading">Reading · Kana</option>
+          </select>
+          {!!due.length && (
+            <button className="primary" disabled={busy} onClick={() => start(due)}>
               Start review <ArrowRight size={16} />
             </button>
-          </div>
-        )}
+          )}
+        </div>
+        <div className="review-controls">
+          <select
+            aria-label="New word source"
+            value={source}
+            onChange={(e) => setSource(e.target.value as WordSource)}
+          >
+            <option value="all">Vocabulary + adjectives</option>
+            <option value="vocabulary">Vocabulary</option>
+            <option value="adjectives">Adjectives</option>
+          </select>
+          <button
+            className={due.length ? 'secondary' : 'primary'}
+            disabled={!ready || busy || !count}
+            onClick={() => start(newWordRound(pool, Date.now()))}
+          >
+            {count ? 'Study ' + count + (count === 1 ? ' new word' : ' new words') : 'No new words'}
+            {!!count && <ArrowRight size={16} />}
+          </button>
+        </div>
+        {mode === 'Reading' && <p>Only words with a separate kana reading appear here.</p>}
       </section>
       <div className="review-bar">
         <div>

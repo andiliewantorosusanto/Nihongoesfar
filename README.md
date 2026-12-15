@@ -13,9 +13,11 @@ It is useful alongside classes or self-study: review a confusing particle, check
 
 ## Review
 
-Choose **Save to review** on a vocabulary, adjective, or kanji entry, or use the bookmark beside a compound or grammar lesson word. Use **Review → Add word** for words from a mock test.
+Open **Review** and choose **Study 10 new words** for a shuffled round from the notebook. Choose vocabulary, adjectives, or both. Each rating saves that word and schedules its next review. Ending early leaves unrated words available for another round.
 
-New cards are due immediately. Each round includes the cards due when you start. Recognition, recall, and reading share one schedule per word. Reading skips cards without a distinct reading. **Again** and **Hard** reset the interval to one or ten minutes. **Good** starts at one day and **Easy** at four days.
+To schedule a specific word immediately, choose **Save to review** on a vocabulary, adjective, or kanji entry, or use the bookmark beside a compound or grammar lesson word.
+
+**Start review** includes the cards due when you start. Recognition, recall, and reading share one schedule per word. Reading skips cards without a distinct reading. **Again** and **Hard** reset the interval to one or ten minutes. **Good** starts at one day and **Easy** at four days.
 
 Cards and schedules save automatically in this browser using IndexedDB. Clearing site data removes them. They do not sync across devices.
 

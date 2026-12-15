@@ -1,3 +1,5 @@
+import type { Entry } from '../content/types.ts';
+
 export type Script = 'Hiragana' | 'Katakana' | 'Kanji';
 export type Word = {
   japanese: string;
@@ -52,4 +54,36 @@ export function dueCards(cards: Card[], mode: Mode, now: number) {
   return cards
     .filter((c) => !c.writing && c.due <= now && (mode !== 'Reading' || canRead(c)))
     .sort((a, b) => a.due - b.due);
+}
+
+export type WordSource = 'all' | 'vocabulary' | 'adjectives';
+
+export function unseenWords(entries: Entry[], saved: Set<string>, mode: Mode, source: WordSource) {
+  const seen = new Set(saved);
+  return entries.filter((entry) => {
+    if (entry.kind !== 'vocabulary' && entry.kind !== 'adjectives') return false;
+    if (source !== 'all' && entry.kind !== source) return false;
+    if (mode === 'Reading' && !canRead(entry)) return false;
+    const key = wordKey(entry);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export function shuffle<T>(cards: T[]) {
+  const result = [...cards];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+export const roundSize = 10;
+
+export function newWordRound(pool: Entry[], now: number) {
+  return shuffle(pool)
+    .slice(0, roundSize)
+    .map((entry) => newCard({ ...entry, example: entry.examples[0] }, now));
 }

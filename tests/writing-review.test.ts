@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { entries } from '../app/lib/content/content.ts';
 import strokeData from '../public/stroke-data.json' with { type: 'json' };
-import { writingCards, shuffleWriting } from '../app/lib/practice/writing-review.ts';
+import { writingCards } from '../app/lib/practice/writing-review.ts';
 import { firstMismatch } from '../app/lib/practice/stroke-check.ts';
-import { dueCards, newCard, rate, wordKey } from '../app/lib/practice/review.ts';
+import { dueCards, newCard, rate, shuffle, wordKey } from '../app/lib/practice/review.ts';
 
 const ids = Object.keys(strokeData.characters);
 const cards = writingCards(entries, ids, []);
@@ -17,7 +17,7 @@ test('shuffled writing rounds cover the basic syllabaries and supported kanji on
         ? entries.filter((e) => e.kind === 'kanji' && ids.includes(e.japanese)).length
         : 46,
     );
-    const shuffled = shuffleWriting(pool);
+    const shuffled = shuffle(pool);
     assert.deepEqual(new Set(shuffled), new Set(pool));
     assert.equal(new Set(shuffled.map((c) => c.japanese)).size, pool.length);
     assert.ok(pool.every((c) => c.reading && !c.reading.includes(c.japanese)));
